@@ -7,7 +7,7 @@ Goal: Compare **WebRTC VAD** and **Silero VAD** experimentally for accuracy, noi
 - To start a task, say “Run `T01`” or provide the appropriate task ID.
 - Only the requested task is executed. If a prerequisite or decision is missing, it is reported rather than starting another task automatically.
 - After execution, check the deliverables and evidence and update the status on this page.
-- Write all new project artifacts in English, including documentation, task files, UI text, and the paper.
+- Write new project artifacts in English, except for the final research paper, which must be in Persian.
 
 ## Task queue
 
