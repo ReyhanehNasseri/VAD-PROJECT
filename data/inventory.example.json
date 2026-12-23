@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "id": "speech-example",
+      "kind": "speech",
+      "recording_id": "recording-example",
+      "speaker_id": "speaker-anonymous-01",
+      "split": "dev",
+      "path": "raw/speech-example.wav",
+      "provenance": "Public dataset version and source ID, or private anonymous recording ID",
+      "rights": "License identifier and attribution, or permission record held privately",
+      "redistributable": false,
+      "reviewed": false,
+      "reviewed_twice": false,
+      "speech_ranges": [
+        { "start_sample": 8000, "end_sample": 32000 },
+        { "start_sample": 48000, "end_sample": 80000 }
+      ]
+    },
+    {
+      "id": "noise-example",
+      "kind": "noise",
+      "recording_id": "noise-original-example",
+      "split": "dev",
+      "path": "raw/noise-example.wav",
+      "provenance": "Public dataset version and source ID, or private anonymous recording ID",
+      "rights": "License identifier and attribution, or permission record held privately",
+      "redistributable": false,
+      "noise_type": "rain",
+      "no_speech_reviewed": false
+    }
+  ]
+}
