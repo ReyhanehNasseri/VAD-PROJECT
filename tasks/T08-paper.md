@@ -1,13 +1,13 @@
-# T08 — نگارش مقاله
+# T08 — Write the Paper
 
-**پیش‌نیاز:** T02، T06 و T07. یادداشت منابع و پیش‌نویس بخش‌های اولیه را می‌توان همراه همان تسک‌های قبلی جمع کرد.
+**Prerequisites:** T02, T06, and T07. Source notes and drafts of early sections can be prepared during those earlier tasks.
 
-## کار
+## Work
 
-- هدف و سؤال پژوهش، مبانی و کارهای مرتبط، مواد و روش، نتایج، تحلیل خطا، دلیل انتخاب برای اجرای آفلاین، محدودیت‌ها، نتیجه‌گیری و منابع را بنویس. چکیده را بعد از تثبیت نتایج تهیه کن.
-- داده، تنظیمات، نسخه‌ها، سخت‌افزار و روش زمان‌سنجی را به اندازهٔ لازم برای بازتولید شرح بده. از ادعای برتری کلی فراتر از داده‌های آزمایش پرهیز کن.
-- ارجاع‌ها، واحدها، شکل‌ها و جدول‌ها را بازبینی کن. آمار و ادعاهای تجربی را به خروجی آزمایش وصل کن.
+- Write the research objective and question, background and related work, materials and methods, results, error analysis, rationale for the offline selection, limitations, conclusion, and references. Write the abstract after the results are final.
+- Describe the data, settings, versions, hardware, and timing method in enough detail to reproduce the results. Avoid claims of overall superiority that go beyond the experimental data.
+- Review citations, units, figures, and tables. Tie statistics and empirical claims to experimental output.
 
-**خروجی پیشنهادی:** نسخهٔ قابل ویرایش مقاله، شکل‌ها و PDF مطابق قالب استاد.
+**Suggested deliverables:** An editable copy of the paper, figures, and a PDF in the instructor's required format.
 
-**شرط پذیرش:** هر نتیجهٔ عددی مهم قابل ردیابی باشد؛ تفاوت زمان پردازش، خطای مرز و زمان اعلام در متن روشن باشد؛ ارجاع‌ها واقعی و قابل بررسی باشند.
+**Acceptance criteria:** Each key numerical result is traceable. The paper clearly distinguishes processing time, boundary error, and when a decision can be reported. References are genuine and verifiable.

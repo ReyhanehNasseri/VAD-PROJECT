@@ -1,14 +1,14 @@
-# T03 — آماده‌سازی مجموعه‌داده
+# T03 — Prepare the Dataset
 
-**پیش‌نیاز:** T02.
+**Prerequisites:** T02.
 
-## کار
+## Work
 
-- گفتار برچسب‌دار و نویز محیطی را با منابع و مجوز مشخص تهیه کن؛ بازه‌های شروع/پایان چند نمونه را دستی بازبینی کن.
-- گفتار تمیز، گفتار با نویز و نویز بدون گفتار را طبق پروتکل آماده کن. منبع صوت/نویز، شناسهٔ فایل اصلی، بخش داده، SNR، مدت و مسیر برچسب را در فهرست داده ثبت کن.
-- پیش از برش فایل و افزودن نویز، دادهٔ تنظیم و آزمون را بر اساس گوینده و ضبط اصلی جدا کن. اگر شناسهٔ گوینده در دسترس نیست، دادهٔ مناسب‌تر انتخاب کن یا محدودیت و روش جایگزین را پیش از آزمون در پروتکل ثبت کن.
-- ساخت داده را با تنظیمات و بذر ثابت بازتولیدپذیر کن. فایل بدون مجوز بازنشر را در بستهٔ تحویل قرار نده.
+- Obtain labeled speech and environmental noise with documented sources and licenses. Manually check the start and end times of speech intervals in a few samples.
+- Prepare clean speech, speech with noise, and noise without speech according to the protocol. Record the audio or noise source, original file ID, dataset split, SNR, duration, and label path in the dataset manifest.
+- Separate the tuning and test data by speaker and original recording before cutting files or adding noise. If speaker IDs are unavailable, choose more suitable data or document the limitation and the alternative method in the protocol before testing.
+- Make dataset generation reproducible with fixed settings and a fixed random seed. Do not include files without redistribution permission in the submission package.
 
-**خروجی پیشنهادی:** `data/README.md`، فهرست داده، برچسب‌ها و اسکریپت آماده‌سازی.
+**Suggested deliverables:** `data/README.md`, the dataset manifest, labels, and the preparation script.
 
-**شرط پذیرش:** هر فایل برچسب معتبر با زمان داخل مدت فایل داشته باشد؛ فایل نویزِ بدون گفتار برچسب گفتار نداشته باشد؛ نبود هم‌پوشانی ممنوع بین بخش‌ها با بررسی خودکار تأیید شود.
+**Acceptance criteria:** Each file has valid labels with timestamps within its duration. Noise-only files have no speech labels. An automated check confirms there is no prohibited overlap between splits.

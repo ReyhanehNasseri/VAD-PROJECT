@@ -1,13 +1,13 @@
-# T01 — تثبیت دامنه و الزامات
+# T01 — Finalize the Scope and Requirements
 
-**پیش‌نیاز:** ندارد.
+**Prerequisites:** None.
 
-## کار
+## Work
 
-- استخراج الزامات از صورت پروژه: مطالعه، مقایسهٔ WebRTC و Silero، مقاومت به نویز، دقت، تأخیر و منابع؛ انتخاب و اجرای آفلاین یکی؛ سنجش FPR، FNR و تأخیر شروع و پایان گفتار.
-- سؤال از استاد: چه بخشی باید از صفر نوشته شود، چه وابستگی‌هایی مجازند و آیا کتابخانه/مدل موجود برای تحویل هم پذیرفته می‌شود یا فقط برای مقایسه؟ پاسخ را ثبت کن. اگر پیاده‌سازی از صفر لازم است، پیش از T05 تسک مستقل و جای آن در مقایسه را به برنامه اضافه کن.
-- اگر مشخص است، مهلت، قالب و سقف صفحات مقاله و اقلام دفاع را ثبت کن. محیط هدف و سخت‌افزار قابل دسترس را مشخص کن؛ انتخاب زبان و وابستگی‌ها را با همین قیود بسنج.
+- Extract the requirements from the project brief: study WebRTC and Silero and compare their noise robustness, accuracy, latency, and resource usage; select one and run it offline; measure FPR, FNR, and speech onset and offset latency.
+- Ask the instructor which parts must be written from scratch, which dependencies are allowed, and whether an existing library or model is acceptable for the final submission or only for comparison. Record the answer. If an implementation from scratch is required, add a separate task before T05 and specify how it fits into the comparison.
+- Record the deadline, paper format and page limit, and defense deliverables if known. Identify the target environment and available hardware, and evaluate language and dependency choices against these constraints.
 
-**خروجی پیشنهادی:** `docs/scope.md` شامل الزامات، موارد خارج از دامنه، تصمیم‌ها و سؤال‌های باز.
+**Suggested deliverable:** `docs/scope.md` covering requirements, out-of-scope items, decisions, and open questions.
 
-**شرط پذیرش:** برای هر الزام یک تسک و خروجی قابل بررسی مشخص باشد. پاسخ استاد یا فرض موقتِ تأییدشده توسط کاربر ثبت شود؛ بدون این ثبت، فرض را تصمیم قطعی تلقی نکن.
+**Acceptance criteria:** Each requirement has an identified task and a verifiable deliverable. The instructor's answer or a provisional assumption approved by the user is recorded. Do not treat an assumption as a final decision without this record.

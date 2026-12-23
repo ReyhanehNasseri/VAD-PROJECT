@@ -1,41 +1,41 @@
-# دامنه و الزامات پروژهٔ کارشناسی VAD — T01
+# Scope and Requirements for the Undergraduate VAD Project — T01
 
-**منبع الزامات:** دو تصویر صورت پروژه که کاربر در گفت‌وگو فرستاد. مقاله و تحویل مرحله‌ای، خواستهٔ کاربرند؛ جزئیات قالب مقاله در صورت پروژهٔ ارسالی مشخص نشده‌اند.
+**Requirements source:** Two images of the project brief shared by the user in the conversation. The user requested a paper and staged delivery; the supplied brief does not specify the paper's format.
 
-## مسئله و هدف
+## Problem and Goal
 
-تشخیص فعالیت گفتار یعنی جدا کردن بخش‌های دارای گفتار از بخش‌های فاقد گفتار در صوت ورودی. نویز محیطی حتی در غیاب گفتار باید «بدون گفتار» محسوب شود. پروژه دو بخش دارد: مطالعه و مقایسهٔ روش‌ها، سپس انتخاب و اجرای آفلاین یکی از آن‌ها. روش منتخب تا قبل از مقایسه تعیین نمی‌شود.
+Voice activity detection (VAD) separates portions of an audio input that contain speech from those that do not. Environmental noise without speech must be classified as non-speech. The project has two parts: study and compare methods, then select one and run it offline. The method will not be selected until after the comparison.
 
-## ردیابی الزامات
+## Requirements Traceability
 
-| الزام | تسک‌ها | مدرک پذیرش |
+| Requirement | Tasks | Acceptance Evidence |
 |---|---|---|
-| مطالعهٔ اصول VAD و روش‌های مختلف | T02، T08 | مرور منابع قابل بررسی و توضیح اصول روش‌ها در مقاله |
-| بررسی ویژگی‌ها، مزایا و محدودیت‌های WebRTC VAD و Silero VAD | T02، T05، T08 | جدول مقایسهٔ مستند و ثبت نسخه‌ها و تنظیمات |
-| مقایسه از نظر دقت تشخیص گفتار و مقاومت به نویز | T02–T06 | گزارش با ورودی مشترک، به تفکیک محیط تمیز، گفتار نویزی و نویز بدون گفتار |
-| مقایسه از نظر تأخیر پردازش و منابع موردنیاز | T04–T06 | زمان پردازش، زمان CPU و اوج حافظه، روی سخت‌افزار ثبت‌شده |
-| انتخاب یک روش بر اساس مقایسه و اجرای بدون اینترنت | T06، T07، T09 | دلیل انتخاب و اجرای موفق نسخهٔ تحویلی با شبکهٔ قطع |
-| سنجش FPR: سکوت یا نویز که به اشتباه گفتار تشخیص داده می‌شود | T03، T04، T06، T07 | گزارش `FP/(FP+TN)`؛ پیکربندی ارزیابی‌شدهٔ روش منتخب با نسخهٔ تحویلی تطبیق داده شود |
-| سنجش FNR: گفتاری که به اشتباه بدون گفتار تشخیص داده می‌شود | T03، T04، T06، T07 | گزارش `FN/(FN+TP)` برای نمونه‌هایی که مرجع گفتار دارند؛ اگر مخرج صفر است، مقدار ناموجود گزارش شود |
-| سنجش تأخیر شروع و پایان گفتار | T03–T07 | برچسب زمانی مرجع، گزارش جداگانهٔ تأخیر شروع و پایان و شمارش مرزهای ازدست‌رفته؛ تفکیک زمان مرز تخمینی از زمان اعلام و سرعت پردازش |
-| مقالهٔ حرفه‌ای بر پایهٔ نتایج واقعی (خواستهٔ کاربر) | T02، T06، T08، T09 | مقالهٔ قابل ویرایش و PDF؛ جدول‌ها با خروجی آزمایش قابل ردیابی و بازتولید باشند |
+| Study VAD principles and different methods | T02, T08 | Review of verifiable sources and an explanation of the methods' principles in the paper |
+| Examine the features, advantages, and limitations of WebRTC VAD and Silero VAD | T02, T05, T08 | Comparison table supported by sources, with versions and settings recorded |
+| Compare speech detection accuracy and robustness to noise | T02–T06 | Report using the same input for both methods, with separate results for clean speech, noisy speech, and noise without speech |
+| Compare processing latency and resource requirements | T04–T06 | Processing time, CPU time, and peak memory measured on documented hardware |
+| Select one method based on the comparison and run it without internet access | T06, T07, T09 | Rationale for the selection and a successful run of the delivered version with the network disconnected |
+| Measure FPR: silence or noise incorrectly detected as speech | T03, T04, T06, T07 | Report `FP/(FP+TN)` and verify that the evaluated configuration of the selected method matches the delivered version |
+| Measure FNR: speech incorrectly detected as non-speech | T03, T04, T06, T07 | Report `FN/(FN+TP)` for samples with reference speech; report the value as unavailable if the denominator is zero |
+| Measure speech onset and offset latency | T03–T07 | Reference timestamps, separate onset and offset latency results, and counts of missed boundaries; distinguish estimated boundary times from decision times and processing speed |
+| Write a professional paper based on actual results (user request) | T02, T06, T08, T09 | Editable paper and PDF, with tables traceable to experimental output and reproducible from it |
 
-## پیشنهاد فنی، نه الزام استاد
+## Technical Proposal, Not an Instructor Requirement
 
-- تحویل حداقلی: برنامهٔ خط فرمان با ورودی WAV و خروجی بازه‌های گفتار در JSON یا CSV، به‌همراه راهنمای اجرا و نمونه.
-- **فرض موقت با تأیید کاربر:** استفاده از نسخه‌های موجود WebRTC و Silero برای مقایسه و استفاده از کتابخانه یا مدل منتخب در برنامهٔ آفلاینی که خودمان می‌سازیم مجاز فرض می‌شود. این تأیید به معنی موافقت استاد نیست.
-- اجرای آفلاین با پیش‌نیازهای محلی لازم است؛ مجاز بودن دانلود در نصب اولیه معلوم نیست. برنامه در زمان اجرا نباید مدل یا وابستگی را از شبکه بگیرد.
-- زبان، سیستم‌عامل هدف، نسخهٔ ابزارها و مشخصات سخت‌افزار آزمون هنوز تعیین نشده‌اند. پیشنهاد شروع بعد از روشن شدن دامنه: Python و اجرای محلی روی رایانهٔ در دسترس، در صورت سازگاری با الزامات استاد.
-- خارج از دامنهٔ پایه: رابط گرافیکی، آموزش مدل از صفر، سرویس آنلاین و پردازش زنده از میکروفون. این موارد با برچسب «اختیاری» باقی می‌مانند، مگر اینکه استاد الزام کند. سنجش فریم‌به‌فریمِ زمان اعلام با فایل محلی همچنان در دامنه است.
+- Minimum deliverable: a command-line program that takes a WAV file and returns speech intervals in JSON or CSV, with instructions and an example.
+- **Provisional assumption confirmed by the user:** The comparison may use existing versions of WebRTC and Silero, and the offline program we build may use the selected library or model. The user's confirmation does not imply instructor approval.
+- Offline execution with local prerequisites is required. It is not known whether downloads are allowed during initial installation. The program must not download the model or any dependencies at runtime.
+- The programming language, target operating system, tool versions, and test hardware specifications have not been decided. Once the scope is clarified, the proposed starting point is Python running locally on an available computer, if this meets the instructor's requirements.
+- Outside the base scope: a graphical interface, model training from scratch, an online service, and live microphone processing. These remain optional unless the instructor requires them. Frame-by-frame measurement of decision times using a local file remains in scope.
 
-## تصمیم‌ها و اطلاعات باز
+## Open Decisions and Questions
 
-1. **دامنهٔ پیاده‌سازی:** شرط بستن T01 با تأیید فرض موقت از سوی کاربر برقرار شد. نظر نهایی استاد دربارهٔ استفاده از کتابخانه برای تحویل، نیاز احتمالی به بازپیاده‌سازی و وابستگی‌های مجاز همچنان باز است.
-2. مهلت تحویل، قالب و سقف صفحات مقاله، الزام اسلاید یا دموی دفاع: اعلام نشده.
-3. سیستم‌عامل هدف، CPU/RAM و سخت‌افزار در دسترس، و الزام نصب بدون اینترنت: اعلام نشده.
+1. **Implementation scope:** The user confirmed the provisional assumption, satisfying the condition for closing T01. The instructor's final decision on using a library in the deliverable, any need for reimplementation, and which dependencies are permitted remains open.
+2. The submission deadline, paper format and page limit, and whether slides or a defense demo are required have not been announced.
+3. The target operating system, CPU/RAM and available hardware, and whether installation must work without internet access have not been announced.
 
-متن پیشنهادی برای استاد:
+Suggested question for the instructor:
 
-> برای بخش «پیاده‌سازی آفلاین»، آیا مقایسه با نسخه‌های موجود WebRTC و Silero و ساخت یک برنامهٔ آفلاین مستقل با استفاده از روش منتخب پذیرفته است؟ یا لازم است بخشی از خود الگوریتم از صفر پیاده‌سازی شود؟ در حالت دوم، لطفاً بخش لازم و وابستگی‌های مجاز را مشخص بفرمایید. آیا فقط اجرا باید آفلاین باشد یا نصب اولیه هم باید بدون اینترنت انجام شود؟
+> For the offline implementation, is it acceptable to compare existing versions of WebRTC and Silero and build a standalone offline program using the selected method? Or must we implement part of the algorithm itself from scratch? If so, please specify which part and which dependencies are permitted. Does only execution need to work offline, or must the initial installation also work without internet access?
 
-اگر استاد بازپیاده‌سازی را لازم بداند، پیش از شروع T05 یک تسک مستقل برای آن به برنامه اضافه می‌شود و جای نسخهٔ بازپیاده‌شده در ارزیابی مشخص خواهد شد.
+If the instructor requires reimplementation, a separate task will be added to the plan before T05 starts, and the plan will specify how the reimplemented version fits into the evaluation.

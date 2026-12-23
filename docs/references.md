@@ -1,37 +1,37 @@
-# مرور منابع و یادداشت مقاله — T02
+# Literature Review and Paper Notes — T02
 
-## مسئله و دسته‌بندی روش‌ها
+## Problem and Categories of Methods
 
-- **روش‌های مبتنی بر ویژگی و آستانه:** می‌توان انرژی کوتاه‌مدت فریم را با آستانه مقایسه کرد. این نمونه برای توضیح اصل VAD مفید است، ولی انرژی به‌تنهایی گفتار را از نویز پرانرژی جدا نمی‌کند. این روش موتور سومِ آزمایش نیست.
-- **روش‌های آماری:** ویژگی‌های صوت را تحت فرض «بدون گفتار» و «دارای گفتار» مقایسه می‌کنند. مرجع کلاسیک: Sohn, J., Kim, N. S., & Sung, W. (1999). *A Statistical Model-Based Voice Activity Detection*. IEEE Signal Processing Letters, 6(1), 1–3. [DOI](https://doi.org/10.1109/97.736233). برای مبانی آزمون آماری ارجاع بده، نه برای انتساب پیاده‌سازی WebRTC به این مقاله.
-- **روش‌های مبتنی بر یادگیری:** یک مدل آموزش‌دیده به قطعهٔ ورودی امتیاز گفتار می‌دهد. Silero نمونهٔ عملی این دسته است؛ کیفیت آن روی صوت و نویزهای پروژه باید اندازه‌گیری شود، نه از توضیحات سازنده نتیجه‌گیری.
+- **Feature- and threshold-based methods:** One approach is to compare a frame's short-term energy against a threshold. This illustrates how VAD works, but energy alone cannot distinguish speech from high-energy noise. This method is not a third engine in the experiment.
+- **Statistical methods:** These compare audio features under the non-speech and speech hypotheses. A classic reference is Sohn, J., Kim, N. S., & Sung, W. (1999). *A Statistical Model-Based Voice Activity Detection*. IEEE Signal Processing Letters, 6(1), 1–3. [DOI](https://doi.org/10.1109/97.736233). Cite this paper for the principles of statistical testing, not to attribute the WebRTC implementation to it.
+- **Learning-based methods:** A trained model assigns a speech score to each input chunk. Silero is a practical example; its performance on the project's audio and noise must be measured rather than inferred from the developers' descriptions.
 
-## مقایسهٔ مستند موتورهای مورد ارزیابی
+## Source-Based Comparison of the Engines Under Evaluation
 
-| ویژگی | WebRTC VAD | Silero VAD |
+| Feature | WebRTC VAD | Silero VAD |
 |---|---|---|
-| اصل کار | ویژگی‌های انرژی در زیرباندها، مدل مخلوط گاوسی تطبیقی برای گفتار و نویز، آزمون درست‌نمایی و حفظ موقت حالت گفتار (hangover) | مدل عصبی ازپیش‌آموزش‌دیده؛ مسیر جریان‌دار حالت و بخشی از زمینهٔ صوت قبلی را نگه می‌دارد و برای هر قطعه امتیاز گفتار می‌دهد |
-| ورودی مستند | PCM شانزده‌بیتی در ۸، ۱۶، ۳۲ یا ۴۸ کیلوهرتز و فریم‌های ۱۰، ۲۰ یا ۳۰ ms | مدل دو‌نرخی: ۸ یا ۱۶ کیلوهرتز؛ در ورودی جریان‌دار به‌ترتیب ۲۵۶ یا ۵۱۲ نمونه، معادل ۳۲ ms. بعضی فایل‌های ONNX فقط ۱۶ کیلوهرتز هستند |
-| خروجی در آزمایش | تصمیم فریمی صفر/یک؛ modeهای ۰ تا ۳ میزان سخت‌گیری را تغییر می‌دهند | امتیاز قطعه و اعمال آستانه؛ با `VADIterator` یا تابع بازه‌ساز کل فایل یکی نیست |
-| مزیت طراحی | فایل وزن جدا و runtime شبکهٔ عصبی لازم ندارد؛ API سادهٔ تصمیم فریمی | آستانهٔ امتیاز قابل تنظیم است؛ مدل را می‌توان از فایل محلی اجرا کرد |
-| محدودیت طراحی | خروجی خام احتمال قابل تنظیم پیوسته ندارد؛ سخت‌گیری بیشتر ممکن است گفتار را هم حذف کند و hangover روی پایان گفتار اثر می‌گذارد | وابسته به فایل مدل و runtime؛ باید حالت بین فایل‌ها بازنشانی شود؛ اندازهٔ وزن‌ها معادل اوج حافظه نیست |
+| How it works | Subband energy features, an adaptive Gaussian mixture model for speech and noise, a likelihood test, and temporary retention of the speech state (hangover) | A pretrained neural model; the streaming path retains state and some prior audio context and produces a speech score for each chunk |
+| Documented input | 16-bit PCM at 8, 16, 32, or 48 kHz with 10, 20, or 30 ms frames | Dual-rate model: 8 or 16 kHz; streaming chunks of 256 or 512 samples, respectively, both equivalent to 32 ms. Some ONNX files support only 16 kHz |
+| Output in the experiment | Binary frame decision (0 or 1); modes 0 through 3 change how strict the detector is | Chunk score with a threshold applied; this is not the same as using `VADIterator` or the whole-file interval extraction function |
+| Design advantage | No separate weights file or neural network runtime required; simple API for frame decisions | Adjustable score threshold; the model can run from a local file |
+| Design limitation | The raw output provides no continuous probability to threshold; stricter modes may also reject speech, and hangover affects speech offsets | Requires a model file and runtime; state must be reset between files; the size of the model weights does not represent peak memory use |
 
-**منابع اولیهٔ موتور‌ها:**
+**Primary sources for the engines:**
 
-- WebRTC Project. [هستهٔ آماری (`vad_core.c`)](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/vad_core.c)، [رابط C](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/include/webrtc_vad.h) و [اعتبارسنجی نرخ و طول فریم](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/webrtc_vad.c). توضیح API در header نرخ ۴۸ کیلوهرتز را ذکر نمی‌کند، اما کد اعتبارسنجی و مسیر پردازش آن را دارد. در T05 نسخهٔ wrapper و کد بومی واقعاً استفاده‌شده ثبت و از هم متمایز شوند.
-- Silero Team. [نسخهٔ v6.3](https://github.com/snakers4/silero-vad/releases/tag/v6.3)، [کد بارگذار](https://github.com/snakers4/silero-vad/blob/v6.3/src/silero_vad/model.py)، [پیاده‌سازی ONNX و VADIterator](https://github.com/snakers4/silero-vad/blob/v6.3/src/silero_vad/utils_vad.py) و [فهرست فایل‌های مدل و اندازهٔ بایتی](https://api.github.com/repos/snakers4/silero-vad/contents/src/silero_vad/data?ref=v6.3). نسخهٔ v6.3 مرجع این بررسی است؛ فایل مدل و نسخهٔ اجرایی قطعی را T05 ثبت می‌کند.
+- WebRTC Project. [Statistical core (`vad_core.c`)](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/vad_core.c), [C interface](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/include/webrtc_vad.h), and [sample rate and frame length validation](https://webrtc.googlesource.com/src/+/refs/heads/main/common_audio/vad/webrtc_vad.c). The API description in the header does not mention 48 kHz, but the validation code accepts it and the implementation has a processing path for it. In T05, record the wrapper version and identify the native code actually used, distinguishing between the two.
+- Silero Team. [v6.3 release](https://github.com/snakers4/silero-vad/releases/tag/v6.3), [loader code](https://github.com/snakers4/silero-vad/blob/v6.3/src/silero_vad/model.py), [ONNX and VADIterator implementation](https://github.com/snakers4/silero-vad/blob/v6.3/src/silero_vad/utils_vad.py), and [model file listing and sizes in bytes](https://api.github.com/repos/snakers4/silero-vad/contents/src/silero_vad/data?ref=v6.3). Release v6.3 is the reference for this review; T05 will record the exact model file and the version actually run.
 
-## منابع دادهٔ قابل بررسی در T03
+## Candidate Data Sources for T03
 
-| منبع | کاربرد در این پروژه | قید |
+| Source | Use in This Project | Caveat |
 |---|---|---|
-| [LibriSpeech — OpenSLR 12](https://www.openslr.org/12/) | گفتار خوانده‌شدهٔ ۱۶ کیلوهرتز با شناسهٔ گوینده؛ گزینهٔ شروع اگر گفتار محلی در دسترس نباشد | CC BY 4.0 طبق صفحهٔ توزیع؛ زمان‌بندی ASR معادل مرجع فریمی VAD نیست و مرزها باید بازبینی شوند |
-| [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/)، [زمان‌بندی و رونوشت](https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml)، [دانلود و مجوز](https://groups.inf.ed.ac.uk/ami/download/) | گزینهٔ گفتار جلسه با رونوشت زمان‌دار و کانال‌های نزدیک/دور | زمان‌بندی واژه مرجع اختصاصی VAD نیست؛ هم‌پوشانی گویندگان و کیفیت کانال باید کنترل شود. مجوز CC BY 4.0 برای بسته‌های مشخص‌شده در صفحهٔ دانلود است |
-| Snyder, Chen, & Povey (2015), [MUSAN: A Music, Speech, and Noise Corpus](https://arxiv.org/abs/1510.08484)؛ [OpenSLR 17](https://www.openslr.org/17/) | منبع نویز برای ساخت شرایط کنترل‌شده | بعضی نویزها صدای مبهم جمعیت دارند؛ فایل‌ها را برای نبود گفتار بازشنوی کن. شرایط مجوز هر فایل را پیش از بازنشر بررسی کن |
-| [QUT-NOISE — توزیع رسمی و مجوز](https://research.qut.edu.au/saivt/databases/qut-noise-databases-and-protocols/) | ضبط محیطی و فایل‌های زمان‌بندی؛ گزینهٔ نویزهای مستقل | noise با CC BY-SA و کد تولید با BSD معرفی شده‌اند؛ نسخهٔ دقیق مجوز در بسته بررسی شود. TIMIT برای استفاده از ضبط نویز تنها لازم نیست و مجوز جداگانه دارد |
+| [LibriSpeech — OpenSLR 12](https://www.openslr.org/12/) | 16 kHz read speech with speaker IDs; a starting option if local speech recordings are unavailable | CC BY 4.0 according to the distribution page; ASR timings do not substitute for frame-level VAD reference labels, and boundaries must be reviewed |
+| [AMI Meeting Corpus](https://groups.inf.ed.ac.uk/ami/corpus/), [timing and transcripts](https://groups.inf.ed.ac.uk/ami/corpus/transcription.shtml), [download and licensing](https://groups.inf.ed.ac.uk/ami/download/) | An option for meeting speech with timestamped transcripts and near- and far-microphone channels | Word timings are not a dedicated VAD reference; check for overlapping speakers and channel quality. CC BY 4.0 applies to the packages specified on the download page |
+| Snyder, Chen, & Povey (2015), [MUSAN: A Music, Speech, and Noise Corpus](https://arxiv.org/abs/1510.08484); [OpenSLR 17](https://www.openslr.org/17/) | Noise source for creating controlled conditions | Some noise recordings contain indistinct crowd voices; listen to the files to verify the absence of speech. Check the license terms of each file before redistribution |
+| [QUT-NOISE — official distribution and licensing](https://research.qut.edu.au/saivt/databases/qut-noise-databases-and-protocols/) | Environmental recordings and timing files; an option for independent noise recordings | The noise is listed under CC BY-SA and the generation code under BSD; check the package for the exact license version. TIMIT is not needed when using only the noise recordings and has a separate license |
 
-هیچ فایل صوتی در T02 دریافت یا مجوز آن در سطح فایل تأیید نشده است. T03 منبع واقعی، نسخه، مجوز و شناسهٔ هر ضبط را ثبت می‌کند.
+In T02, no audio files were downloaded and no licenses were verified at the file level. T03 will record the actual source, version, license, and identifier of each recording.
 
-## جایگاه مقالهٔ پروژه
+## Contribution of the Project Paper
 
-ارزش مقاله، معرفی الگوریتم جدید نیست؛ یک مقایسهٔ قابل بازتولید است که سه چیز را جدا گزارش می‌کند: **خطای فریمی، زمان اعلام مرز گفتار و هزینهٔ پردازش**. به‌جای نقل اعداد نامقایسه‌پذیر سازندگان، دو روش روی ورودی یکسان و طبق [پروتکل ارزیابی](evaluation-protocol.md) سنجیده می‌شوند. داده و نویز محدودند و ممکن است پیشینهٔ کامل داده‌های آموزشی مدل در سطح هر ضبط معلوم نباشد؛ تفکیک توسعه و آزمونِ پروژه، به‌تنهایی نبود هم‌پوشانی با آموزش upstream را ثابت نمی‌کند.
+The paper's contribution is not a new algorithm but a reproducible comparison that reports three things separately: **frame-level errors, when speech boundary decisions become available, and processing cost**. Instead of quoting figures from the developers that cannot be compared directly, the project will evaluate both methods on the same input under the [evaluation protocol](evaluation-protocol.md). The data and noise conditions are limited, and the full provenance of the model's training data may not be known for individual recordings. The project's development/test split alone does not establish that there is no overlap with upstream training data.

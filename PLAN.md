@@ -1,35 +1,36 @@
-# برنامهٔ پروژهٔ کارشناسی — تشخیص فعالیت گفتار (VAD)
+# Undergraduate Project Plan — Voice Activity Detection (VAD)
 
-هدف: مقایسهٔ تجربی **WebRTC VAD** و **Silero VAD** از نظر دقت، رفتار در نویز، تأخیر و منابع پردازشی؛ سپس انتخاب یکی بر اساس نتایج، تحویل برنامهٔ آفلاین و نگارش مقالهٔ مستند.
+Goal: Compare **WebRTC VAD** and **Silero VAD** experimentally for accuracy, noise robustness, latency, and resource use. Select one based on the results, deliver an offline application, and write a research paper supported by the experimental evidence.
 
-## روش کار
+## How to work through the plan
 
-- برای شروع هر مرحله بگو: «تسک `T01` رو اجرا کن» (یا شناسهٔ تسک موردنظر).
-- فقط همان تسک انجام می‌شود. اگر پیش‌نیاز یا تصمیمی کم باشد، آن را اعلام می‌کنیم و تسک دیگری را خودکار شروع نمی‌کنیم.
-- پس از اجرا، خروجی‌ها و شواهد بررسی می‌شوند و وضعیت در این صفحه به‌روز می‌شود. ساخت این برنامه به معنی شروع پیاده‌سازی نیست.
+- To start a task, say “Run `T01`” or provide the appropriate task ID.
+- Only the requested task is executed. If a prerequisite or decision is missing, it is reported rather than starting another task automatically.
+- After execution, check the deliverables and evidence and update the status on this page.
+- Write all new project artifacts in English, including documentation, task files, UI text, and the paper.
 
-## صف اجرا
+## Task queue
 
-| شناسه | تسک | پیش‌نیاز | وضعیت |
+| ID | Task | Prerequisites | Status |
 |---|---|---|---|
-| [T01](tasks/T01-scope.md) | تثبیت دامنه و الزامات استاد | — | تکمیل با [فرض موقتِ تأییدشده توسط کاربر](docs/scope.md) |
-| [T02](tasks/T02-research-and-protocol.md) | مرور منابع و طراحی آزمایش | T01 | تکمیل؛ [منابع](docs/references.md) و [پروتکل](docs/evaluation-protocol.md) |
-| [T03](tasks/T03-dataset.md) | ساخت و بررسی مجموعه‌داده | T02 | تکمیل؛ [مجموعهٔ بازبینی و قفل‌شده](data/README.md)، ۲۴۶ فایل |
-| [T04](tasks/T04-evaluation.md) | ساخت ارزیاب مشترک و تست معیارها | T02 | آمادهٔ شروع پس از فرمان کاربر؛ ترتیب پیشنهادی بعد از T03 |
-| [T05](tasks/T05-engines.md) | آماده‌سازی WebRTC و Silero برای مقایسه | T01، T02، T04 | شروع نشده |
-| [T06](tasks/T06-experiments.md) | اجرای آزمایش نهایی و انتخاب روش | T03، T04، T05 | شروع نشده |
-| [T07](tasks/T07-offline.md) | ساخت و بررسی برنامهٔ آفلاین | T06 | شروع نشده |
-| [T08](tasks/T08-paper.md) | نگارش و بازبینی مقاله | T02، T06، T07 | شروع نشده |
-| [T09](tasks/T09-delivery.md) | بازتولید، بسته‌بندی و تحویل | T07، T08 | شروع نشده |
+| [T01](tasks/T01-scope.md) | Confirm the scope and instructor requirements | — | Complete with a [provisional assumption approved by the user](docs/scope.md) |
+| [T02](tasks/T02-research-and-protocol.md) | Review the literature and design the experiment | T01 | Complete: [references](docs/references.md) and [protocol](docs/evaluation-protocol.md) |
+| [T03](tasks/T03-dataset.md) | Build and validate the dataset | T02 | Complete: [reviewed and frozen dataset](data/README.md), 246 files |
+| [T04](tasks/T04-evaluation.md) | Build the shared evaluator and test the metrics | T02 | Ready on request; recommended after T03 |
+| [T05](tasks/T05-engines.md) | Prepare WebRTC and Silero for comparison | T01, T02, T04 | Not started |
+| [T06](tasks/T06-experiments.md) | Run the final experiment and select a detector | T03, T04, T05 | Not started |
+| [T07](tasks/T07-offline.md) | Build and verify the offline application | T06 | Not started |
+| [T08](tasks/T08-paper.md) | Write and review the paper | T02, T06, T07 | Not started |
+| [T09](tasks/T09-delivery.md) | Reproduce the results and package the deliverables | T07, T08 | Not started |
 
-T03 و T04 بعد از تثبیت پروتکل وابستگی مستقیم به هم ندارند؛ ترتیب پیشنهادی برای اجرای دانه‌دانه همان ترتیب جدول است.
+T03 and T04 do not depend on each other once the protocol is fixed. The table shows the recommended order when running one task at a time.
 
-## دامنه و تحویل
+## Scope and deliverables
 
-- فرض برنامه‌ریزی: برای مقایسه از نسخه‌های موجود استفاده می‌کنیم و برنامهٔ آفلاین منتخب را خودمان می‌سازیم. اگر استاد بازپیاده‌سازی الگوریتم از صفر بخواهد، دامنه و تسک‌ها در T01 اصلاح می‌شوند.
-- رابط گرافیکی، آموزش مدل جدید و سرویس آنلاین در دامنه نیستند، مگر اینکه استاد الزام کند.
-- بستهٔ نهایی: سورس و تست‌ها، README، وابستگی‌ها و فایل‌های محلی لازم طبق مجوز، نمونهٔ صوتی قابل انتشار، خروجی نمونه، دستور بازتولید آزمایش، نتایج و نسخهٔ نهایی مقاله.
+- Planning assumption: use existing detector implementations for comparison and build our own offline application around the selected detector. If the instructor requires a from-scratch implementation, revise the scope and tasks in T01.
+- A graphical interface for the final application, new model training, and an online service are out of scope unless the instructor requires them.
+- Final package: source code and tests, README, dependencies and any required local files subject to their licenses, a redistributable audio sample and sample output, experiment reproduction commands, results, and the final paper.
 
-## استفاده از ساب‌ایجنت
+## Subagent use
 
-بازبینی مستقل طرح با `plan-reviewer` انجام می‌شود. هنگام اجرای تسک‌ها، در صورت نیاز بررسی منابع، بازبینی معیارها/تست‌ها و ویرایش مقاله را به‌صورت محدود و مستقل واگذار می‌کنیم. اجرای هر تسک و پذیرش نتیجه در همین گفت‌وگو هماهنگ می‌شود.
+The `plan-reviewer` provided an independent review of the plan. Source verification, metric and test reviews, and paper editing may be delegated as bounded independent tasks. Execution and acceptance of each task remain coordinated in the main conversation.

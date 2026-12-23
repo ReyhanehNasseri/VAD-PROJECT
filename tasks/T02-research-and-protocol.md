@@ -1,14 +1,14 @@
-# T02 — مرور منابع و طراحی آزمایش
+# T02 — Review Sources and Design the Experiment
 
-**پیش‌نیاز:** T01.
+**Prerequisites:** T01.
 
-## کار
+## Work
 
-- از مستندات رسمی و منابع علمی قابل بررسی، اصول و محدودیت‌های دو روش، تنظیمات و نحوهٔ پردازش را ثبت کن؛ شناسه یا لینک هر منبع را نگه دار.
-- شرایط تمیز، گفتار نویزی با چند سطح مشخص و نویز بدون گفتار را تعریف کن؛ حداقل فایل‌ها، انواع نویز، سطح‌های SNR و نحوهٔ تقسیم داده را پیش از آزمون نهایی ثبت کن.
-- محور زمانی ارزیابی، روش برچسب‌گذاری، قواعد هم‌ترازسازی، تعریف معیارها و روش اندازه‌گیری منابع را مشخص کن.
-- قاعدهٔ انتخاب را از قبل ثبت کن: اولویت کاهش تشخیص اشتباه نویز به‌عنوان گفتار، همراه با حد قابل‌قبول برای از دست ندادن گفتار و تأخیر؛ اعداد یا قاعدهٔ مقایسه را قبل از دیدن نتایج آزمون نهایی تعیین کن.
+- Use official documentation and verifiable scientific sources to document the principles, limitations, settings, and processing steps of both methods. Keep an identifier or link for each source.
+- Define the conditions: clean speech, noisy speech at several specified levels, and noise without speech. Before final testing, record the minimum number of files, noise types, SNR levels, and how the data will be split.
+- Specify the evaluation time axis, labeling method, alignment rules, metric definitions, and how resource usage will be measured.
+- Record the selection rule in advance: prioritize reducing false speech detections caused by noise, with acceptable limits for missed speech and latency. Set numeric thresholds or the comparison rule before seeing the final test results.
 
-**خروجی پیشنهادی:** `docs/references.md` و `docs/evaluation-protocol.md`.
+**Suggested deliverables:** `docs/references.md` and `docs/evaluation-protocol.md`.
 
-**شرط پذیرش:** فرد دیگری بتواند بفهمد چه چیزی، با چه داده و تنظیماتی، روی چه محیطی و با چه قاعده‌ای مقایسه می‌شود. معیار یا اولویت انتخاب پس از دیدن نتایج آزمون تغییر نکند.
+**Acceptance criteria:** Another person can tell what is being compared, with which data and settings, in which environment, and under what rule. The selection criterion or priority does not change after the test results are seen.

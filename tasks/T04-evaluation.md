@@ -1,13 +1,13 @@
-# T04 — ابزار ارزیابی مشترک
+# T04 — Build the Shared Evaluation Tool
 
-**پیش‌نیاز:** T02.
+**Prerequisites:** T02.
 
-## کار
+## Work
 
-- برچسب مرجع و خروجی موتور را روی محور زمانی مشترک، طبق پروتکل، مقایسه کن. شمارش TP/TN/FP/FN، دقت کلی، `FPR = FP/(FP+TN)` و `FNR = FN/(FN+TP)` را حساب کن. مخرج صفر را «ناموجود» ثبت کن، نه صفر.
-- دو زمان جدا ثبت کن: **زمان مرز تخمینی** و **زمانی که تصمیم واقعاً در پردازش فریم‌به‌فریم با احتساب بافر و نگاه به فریم‌های بعدی قابل اعلام شده**. قواعد تطبیق بازه‌ها و علامت اختلاف زودتر/دیرتر را مشخص کن؛ مرزهای ازدست‌رفته و اضافه را جدا بشمار و به‌عنوان تأخیر صفر حساب نکن.
-- برای سرعت و منابع، زمان دیواری و نسبت آن به مدت صوت، زمان CPU و اوج حافظهٔ فرایند را روی محیط ثبت‌شده اندازه بگیر. زمان بارگذاری سرد را جدا از پردازش پس از گرم‌شدن گزارش کن.
+- Compare reference labels and engine output on a shared timeline according to the protocol. Calculate TP/TN/FP/FN counts, overall accuracy, `FPR = FP/(FP+TN)`, and `FNR = FN/(FN+TP)`. When the denominator is zero, report the metric as “unavailable,” not zero.
+- Record two separate timestamps: **the estimated boundary time** and **the time when the decision can actually be reported during frame-by-frame processing, accounting for buffering and lookahead**. Specify the interval-matching rules and the sign convention for early and late boundaries. Count missed and extra boundaries separately and do not treat them as zero latency.
+- Measure wall-clock time and its ratio to audio duration, CPU time, and peak process memory in the documented environment. Report cold-load time separately from processing time after warm-up.
 
-**خروجی پیشنهادی:** ارزیاب، ثبت‌کنندهٔ زمان و منابع، خروجی قابل خواندن توسط ماشین و تست‌های کوچک.
+**Suggested deliverables:** The evaluator, a timing and resource logger, machine-readable output, and small tests.
 
-**شرط پذیرش:** تست‌های نتیجهٔ معلوم برای FPR/FNR، نویزِ تنها، مرز زود/دیر، قطعهٔ ازدست‌رفته و هم‌ترازی فریم‌ها پاس شوند. خروجی خام برای بازبینی معیارها ذخیره شود.
+**Acceptance criteria:** Tests with known expected results pass for FPR/FNR, noise-only input, early and late boundaries, a missed segment, and frame alignment. Save raw output so the metrics can be checked.

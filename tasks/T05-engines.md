@@ -1,13 +1,13 @@
-# T05 — آماده‌سازی دو موتور
+# T05 — Prepare Both Engines
 
-**پیش‌نیاز:** T01، T02 و T04.
+**Prerequisites:** T01, T02, and T04.
 
-## کار
+## Work
 
-- دو پیاده‌سازی را پشت یک قرارداد مشترک بگذار: ورودی صوت و خروجی بازه‌های گفتار و زمان اعلام مرزها. قالب داخلی، بسته‌بندی فریم و تبدیل ورودی را طبق نیاز هر موتور انجام بده.
-- نسخهٔ کتابخانه‌ها، شناسهٔ مدل، نرخ نمونه‌برداری، طول فریم و تنظیمات مؤثر مانند حساسیت، آستانه و قواعد سکوت انتهایی را ثبت کن. وضعیت پردازش بین فایل‌های مستقل بازنشانی شود.
-- اگر رابط آماده فقط کل فایل را بعد از پایان پردازش خروجی می‌دهد، برای سنجش زمان اعلام از مسیر فریم‌به‌فریم استفاده کن؛ از برچسب‌های خروجی کل فایل، زمان اعلام را حدس نزن.
+- Put both implementations behind a shared contract: accept audio and return speech intervals and the times when their boundaries can be reported. Handle the internal format, frame packing, and input conversion as required by each engine.
+- Record library versions, the model ID, sample rate, frame length, and relevant settings such as sensitivity, thresholds, and trailing-silence rules. Reset processing state between independent files.
+- If the existing interface only returns results after processing the entire file, measure decision times through the frame-by-frame processing path. Do not infer when decisions were available from whole-file output labels.
 
-**خروجی پیشنهادی:** دو موتور قابل اجرا، وابستگی‌های نسخه‌بندی‌شده و تست‌های دود ساده.
+**Suggested deliverables:** Two runnable engines, versioned dependencies, and basic smoke tests.
 
-**شرط پذیرش:** هر دو موتور روی ورودی‌های نمونه اجرا شوند و خروجی معتبر و قابل مصرف برای همان ارزیاب بدهند؛ تنظیمات مستقل هر موتور در خروجی یا گزارش اجرا قابل ردیابی باشد.
+**Acceptance criteria:** Both engines run on sample inputs and produce valid output that the same evaluator can consume. Each engine's settings are traceable in the output or run log.

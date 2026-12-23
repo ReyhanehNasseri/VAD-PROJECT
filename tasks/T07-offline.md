@@ -1,13 +1,13 @@
-# T07 — نسخهٔ آفلاین قابل تحویل
+# T07 — Build the Offline Deliverable
 
-**پیش‌نیاز:** T06.
+**Prerequisites:** T06.
 
-## کار
+## Work
 
-- برای روش منتخب، یک برنامهٔ ساده بساز که دست‌کم یک فایل WAV بگیرد و بازه‌های گفتار را با زمان بر حسب ثانیه در JSON یا CSV بنویسد.
-- نسخهٔ وابستگی و، در صورت نیاز، فایل مدل محلی را مشخص کن. نصب اولیه و اجرای آفلاین را از هم تفکیک کن؛ اگر نصب هم باید آفلاین باشد، اقلام نصب محلی را مطابق مجوز آماده کن.
-- اجرای برنامه با اینترنت قطع و بدون تکیه بر کش مدل کاربر را بررسی کن. ورودی نامعتبر و نبود مدل یا وابستگی لازم باید خطای خوانا بدهند.
+- Build a simple program for the selected method that accepts at least one WAV file and writes speech intervals with times in seconds to JSON or CSV.
+- Specify dependency versions and, if needed, the local model file. Distinguish initial installation from offline execution. If installation also needs to work offline, prepare local installation materials in accordance with the applicable licenses.
+- Verify that the program runs with the internet disconnected and without relying on the user's model cache. Invalid input or a missing model or required dependency must produce a readable error.
 
-**خروجی پیشنهادی:** برنامه، دستور اجرا، نمونهٔ ورودی/خروجی و شواهد تست آفلاین.
+**Suggested deliverables:** The program, the command to run it, sample input and output, and evidence of offline testing.
 
-**شرط پذیرش:** در محیط هدف با پیش‌نیازهای مستند و شبکهٔ قطع، نمونهٔ ورودی به خروجی معتبر تبدیل شود؛ فایل مدل، اگر لازم است، از مسیر محلیِ مستند خوانده شود و در زمان اجرا دانلود نشود.
+**Acceptance criteria:** In the target environment, with the documented prerequisites in place and the network disconnected, the sample input produces valid output. If a model file is required, the program reads it from the documented local path and does not download it at runtime.

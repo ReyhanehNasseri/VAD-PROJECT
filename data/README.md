@@ -1,44 +1,44 @@
-# آماده‌سازی دادهٔ VAD — T03
+# VAD Dataset Preparation — T03
 
-## وضعیت فعلی و تأیید نهایی
+## Status and final review
 
-- **T03 تکمیل شد.** کاربر بازبینی شنیداری ۲۴ فایل گفتار و ۶ فایل نویز را در `inventory.reviewed.json` ثبت کرد؛ هر ۲۴ فایل گفتار تأیید دوم دارند و بازه‌های ۲ کلیپ نسبت به برچسب اولیه تغییر کرده‌اند.
-- مجموعهٔ نهایی در `prepared/` تولید شد. ورودی ارزیابی `prepared/manifest.json` با وضعیت `human_review_declared` است، نه `preview/manifest.json`. هش manifest قفل‌شده: `7fded0dd135c7eb8bb6c0a6db275e89faf71fbf2c7d8f03bcc33709e7dfc8b81`. شمار فایل‌ها در هر بخش، تطابق برچسب‌ها با فایل بازبینی، SNR، جدایی گویندگان و ضبط‌های منبع و هش هر ۲۴۶ WAV بررسی شدند.
-- فایل‌های `sounds/` تغییر نکردند. ۱۲ قطعهٔ آزمون از بستهٔ محلی `test-clean` برداشته شد و ۱۲ قطعهٔ تنظیم از آینهٔ LibriSpeech دریافت شد. [فهرست انتخاب](speech-selection.csv) چهار گوینده و ۱۲ فصل متمایز در هر بخش دارد. شناسهٔ فصل، گروه‌بندی منبع است و استقلال جلسهٔ فیزیکی ضبط تأیید نشده.
-- ۲۴ فایل گفتار و ۶ فایل نویز به WAV تک‌کانال ۱۶ کیلوهرتز تبدیل شدند. برای گفتار، برچسب اولیه از هم‌ترازی ثابت واژه‌ها استخراج شد؛ فاصله‌های حداکثر ۲۵۰ ms در آن ادغام شد. این برچسب، تأیید شنیداری نیست. برش‌های نویز و انتساب منبع در فهرست ثبت شده‌اند.
-- `preview/manifest.json` مربوط به **۲۴۶ فایل از صوت واقعی** است: ۱۲ تمیز، ۱۰۸ نویزی و ۳ نویز تنها در هر بخش. وضعیت `provisional_not_for_evaluation` یعنی این خروجی برای مقاله یا ارزیابی نهایی استفاده نمی‌شود.
-- اگر داده‌ها را دوباره آماده می‌کنی، [`review.html`](review.html) صفحهٔ پخش، ویرایش بازه‌ها و ثبت تأیید است. اگر صدای گفتار در نویز شنیدی، تأیید نکن و شناسهٔ فایل را گزارش بده. حداقل سه گفتار در هر بخش باید بازبینی دوم شوند. دستور زیر برای ایجاد مجموعهٔ قفل‌شده از `inventory.reviewed.json` استفاده شد. برای بازتولید، یک مسیر خروجی تازه بده تا خروجی قفل‌شده دست‌نخورده بماند:
+- **T03 is complete.** The user recorded listening-based review of 24 speech files and six noise files in `inventory.reviewed.json`. All 24 speech files received a second review, and the annotated intervals changed in two clips.
+- The final dataset is in `prepared/`. Use `prepared/manifest.json`, marked `human_review_declared`, for evaluation rather than `preview/manifest.json`. The frozen manifest SHA-256 is `7fded0dd135c7eb8bb6c0a6db275e89faf71fbf2c7d8f03bcc33709e7dfc8b81`. Split counts, agreement with the reviewed annotations, SNR, source and speaker separation, and checksums for all 246 WAV files were verified.
+- Original files in `sounds/` were not modified. Twelve test clips came from the local `test-clean` package and twelve development clips from the LibriSpeech mirror. The [selection list](speech-selection.csv) has four speakers and twelve distinct chapters per split. Chapter IDs identify source groups; independence of physical recording sessions was not verified.
+- The 24 speech and six noise files were converted to mono 16 kHz WAV. Preliminary speech labels came from pinned word alignments, merging gaps of up to 250 ms. Alignment alone does not constitute listening review. Noise windows and attributions are recorded in the inventory.
+- `preview/manifest.json` covers **246 files derived from real audio**: twelve clean, 108 noisy speech, and three noise-only clips per split. Its `provisional_not_for_evaluation` status means it is not suitable for the final evaluation or paper.
+- If preparing the data again, open the local `review.html` page to play audio, edit intervals, and record approvals. If speech is audible in a noise clip, do not approve it; report its ID. Review at least three speech clips in each split a second time. The command below created the frozen dataset from `inventory.reviewed.json`. Use a fresh output path for reproduction so the frozen copy is left unchanged.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\prepare-dataset.ps1 -Inventory .\data\inventory.reviewed.json -Output .\data\prepared
 ```
 
-در حالت عادی اسکریپت دادهٔ بازبینی‌نشده را رد می‌کند. `-Preview` فقط برای ساخت خروجی موقت است و در manifest صریحاً علامت می‌خورد. `inventory.example.json` صرفاً نمونهٔ ساختگی قرارداد ورودی است.
+The script normally rejects unreviewed data. `-Preview` is only for provisional output and explicitly marks the manifest as such. `inventory.example.json` is a fictional example of the input format.
 
-## ۱. آوردن و برچسب‌گذاری صوت واقعی
+## 1. Obtain and annotate real audio
 
-1. طبق [پروتکل](../docs/evaluation-protocol.md) کلیپ‌های تمیز را از ۸ گویندهٔ متفاوت (۳ ضبط مستقل ۱۰ تا ۲۰ ثانیه‌ای برای هر نفر) تهیه کن. چهار گوینده در `dev` و چهار گویندهٔ دیگر در `test` باشند. برای هر بخش و هر نوع `fan`، `rain`، `traffic` حداقل یک ضبط نویز مستقل لازم است که به اندازهٔ طولانی‌ترین گفتار همان بخش طول داشته باشد. هیچ ضبط اصلی نباید دوباره در فهرست وارد شود. پیش از هر برش و ترکیب، گویندگان و ضبط‌های اصلی را به بخش‌ها تخصیص بده.
-2. برای منابع عمومی، شناسه/نسخهٔ داده، لینک، مجوز و شیوهٔ انتساب را ثبت کن؛ [کاندیداهای فایل و لینک مستقیم](source-candidates.md) و [فهرست منابع](../docs/references.md) نقطهٔ شروع‌اند. برای ضبط محلی، رضایت استفادهٔ پژوهشی را جدا و خصوصی نگه دار و در فهرست فقط شناسهٔ غیرشخصی بنویس. `redistributable` را فقط اگر بازنشر خام یا مشتق مورد نیاز مجاز است `true` کن؛ مجوز و الزامات انتساب باید پیش از بسته‌بندی مستقل بررسی شوند.
-3. صوت‌ها را به WAV تک‌کانال، PCM شانزده‌بیتی و نرخ ۱۶٬۰۰۰ هرتز تبدیل کن و در `data/raw/` بگذار. روی نسخهٔ تبدیل‌شده برچسب بزن؛ در ابزار صوتی می‌توان محل نشانگر را بر حسب نمونه خواند یا ثانیه را در ۱۶٬۰۰۰ ضرب و به نزدیک‌ترین عدد صحیح گرد کرد.
-4. مرزها را با گوش و شکل موج ثبت کن. هر فایل گفتار باید حداقل دو بازهٔ جدا و سکوت واقعی در ابتدا و انتها داشته باشد؛ بازه‌ها به‌صورت `[start_sample, end_sample)` ثبت می‌شوند. برای دست‌کم سه کلیپ تمیز هر بخش، بازبینی دوم انجام بده. فایل نویز باید کامل بازشنوی شود و گفتار نداشته باشد. فیلدهای `reviewed`، `reviewed_twice` و `no_speech_reviewed` فقط بعد از بازبینی واقعی `true` شوند. اسکریپت فقط اعلام بازبینی را کنترل می‌کند؛ نمی‌تواند آن را جایگزین کند.
-5. نمونهٔ `inventory.example.json` را به `inventory.local.json` تبدیل کن و ورودی‌های نمونه را با ردیف‌های واقعی جایگزین کن. هر `recording_id` به ضبط اصلی ارجاع می‌دهد، نه به نام برش؛ برای دور زدن کنترل تکرار شناسهٔ جدید نساز.
+1. Follow the [protocol](../docs/evaluation-protocol.md): obtain three independent 10–20 second clean clips for each of eight distinct speakers. Put four speakers in `dev` and the other four in `test`. For each split and noise class (`fan`, `rain`, `traffic`), obtain at least one independent noise recording as long as the longest speech clip in that split. Do not enter the same original recording twice. Assign speakers and original recordings to splits before trimming or mixing.
+2. Record the dataset version or ID, source URL, license, and attribution for public material. See the [candidate files and download links](source-candidates.md) and the [references](../docs/references.md). For local recordings, keep research consent separate and private and only use a non-identifying ID in the inventory. Set `redistributable` to `true` only when the required redistribution of raw audio or derivatives is permitted. Verify licenses and attribution requirements independently before packaging.
+3. Convert audio to mono, 16-bit PCM WAV at 16,000 Hz and place it in `data/raw/`. Annotate the converted file. Read the cursor position in samples, or multiply seconds by 16,000 and round to the nearest integer.
+4. Use listening and the waveform to locate boundaries. Each speech file must contain at least two distinct speech intervals and actual non-speech at the beginning and end. Intervals use `[start_sample, end_sample)`. Review at least three clean clips from every split a second time. Play each noise clip in full and confirm that it contains no speech. Only set `reviewed`, `reviewed_twice`, or `no_speech_reviewed` after the corresponding review. The script checks the declaration; it does not listen to the audio.
+5. Copy `inventory.example.json` to `inventory.local.json` and replace the sample rows with actual sources. Each `recording_id` identifies the original recording, not a cut; do not assign a new ID to bypass duplicate detection. To regenerate the local review page from this inventory, run `scripts/export-t03-review.ps1`.
 
-## ۲. اجرای ابزار و بازتولید
+## 2. Run and reproduce the dataset preparation
 
-از ریشهٔ `vad-project` روی Windows PowerShell 5.1:
+From the project root, run this in Windows PowerShell 5.1 after recording the review flags in the inventory:
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\prepare-dataset.ps1 -Inventory .\data\inventory.local.json -Output .\data\prepared
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\prepare-dataset.ps1 -Inventory .\data\inventory.local.json -Output .\data\prepared-reproduction
 ```
 
-سیاست اجرای فوق فقط برای فرایند همان دستور است. ابزار به Python، بستهٔ اضافی یا شبکه نیاز ندارد. خروجی موجود بازنویسی نمی‌شود؛ برای بازتولید، مسیر تازه‌ای انتخاب و `manifest.sha256` را مقایسه کن. فایل‌های WAV خروجی در `dev/` و `test/` قرار می‌گیرند. `manifest.json` بازه‌های برچسب، شناسهٔ گوینده و ضبط، نوع و آفست نویز، SNR، مدت، منشأ و مجوز، و اثر انگشت WAVها را دارد. SNR ثبت‌شده از مؤلفه‌های مقیاس‌شده قبل از گردکردن PCM اندازه‌گیری می‌شود. برای هر نسخه از `clean` و `noisy_speech`، مرزهای مرجع یکسان می‌مانند و ردیف `noise_only` بازهٔ گفتار ندارد.
+The execution policy applies only to the process started by the command. The tool requires neither Python, extra packages, nor network access. Existing output is not overwritten. To reproduce the frozen dataset specifically, use the same `inventory.reviewed.json` input, run to a fresh path, and compare `manifest.sha256`. WAV outputs are grouped under `dev/` and `test/`. `manifest.json` records labeled intervals, speaker and recording IDs, noise category and offset, SNR, duration, provenance, licensing, and WAV checksums. SNR is measured on the scaled components before PCM quantization. Each clean clip and its noisy variants share the same reference boundaries. `noise_only` records have no speech intervals.
 
-با کمینهٔ طرح، خروجی **۲۴۶ WAV** است: ۲۴ تمیز، ۲۱۶ نویزی و ۶ نویزِ تنها. برای حفظ قابلیت بازتولید، فهرست ورودی، نسخهٔ ابزار و هش manifestِ تولیدشده را قفل کن. داده‌ای که حق بازنشر آن روشن نیست (از جمله نسخهٔ نویزیِ مشتق) بسته‌بندی نشود؛ `.gitignore` هم مسیرهای پیش‌فرض دادهٔ واقعی را از ثبت ناخواسته دور نگه می‌دارد.
+The minimum design produces **246 WAV files**: 24 clean, 216 noisy speech, and six noise-only. Freeze the input inventory, tool version, and manifest checksum for reproducibility. Do not package data with unclear redistribution rights, including derived mixes. `.gitignore` excludes the default local data paths to prevent accidental staging.
 
-## ۳. تست نرم‌افزاری
+## 3. Software test
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\test-prepare-dataset.ps1
 ```
 
-تست از WAVهای کاملاً ساختگی در مسیر موقت استفاده می‌کند و پس از اجرا آن‌ها را پاک می‌کند. هدف، کنترل ترکیب SNR، تعداد و برچسب‌ها، جلوگیری از نشت گوینده/ضبط، رد مرز نامعتبر و بازتولید فایل‌هاست. پاس شدن تست به معنی تهیه یا اعتبارسنجی دادهٔ واقعی نیست.
+The test uses synthetic WAV fixtures in a temporary directory and removes them afterward. It checks SNR mixing, counts, labels, leakage between splits, rejection of invalid boundaries, and reproducibility. Passing the test does not establish that real data has been sourced or reviewed.

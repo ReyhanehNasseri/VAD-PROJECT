@@ -1,65 +1,65 @@
-# پروتکل ارزیابی VAD — T02، نسخهٔ ۱
+# VAD Evaluation Protocol — T02, Version 1
 
-این سند قبل از ساخت مجموعهٔ آزمون نوشته شده است و نتیجهٔ تجربی محسوب نمی‌شود. مبنای فعلی، استفاده از کتابخانه/مدل موجود طبق [سند دامنه](scope.md) است.
+This protocol was written before the test set was built and does not present experimental results. The current plan assumes use of an existing library or model, as described in the [scope document](scope.md).
 
-## ۱. سؤال و طراحی مقایسه
+## 1. Research Question and Comparison Design
 
-روی یک ورودی صوتی یکسان، آیا WebRTC یا Silero در محیط نویزی، گفتار را با خطای کمتر و تأخیر و منابع قابل‌قبول تشخیص می‌دهد؟ هر دو از یک مسیر ورودی و یک ارزیاب مشترک استفاده می‌کنند. نسخهٔ مدل/کتابخانه، تنظیمات، شناسهٔ داده، بذر تولید، دستور اجرا و محیط اندازه‌گیری همراه نتایج ذخیره می‌شوند.
+Given the same audio input in noisy conditions, which detects speech with fewer errors while keeping latency and resource use acceptable: WebRTC or Silero? Both use the same input pipeline and evaluator. Save the model or library version, settings, data ID, generation seed, run command, and measurement environment with the results.
 
-## ۲. داده و تقسیم آن
+## 2. Data and Splits
 
-| مورد | حداقل طرح |
+| Item | Minimum Plan |
 |---|---|
-| گفتار تمیز | ۸ گویندهٔ متمایز؛ برای هر گوینده ۳ کلیپ مستقل ۱۰ تا ۲۰ ثانیه، هرکدام دست‌کم دو قطعه گفتار و سکوت ابتدا و انتها |
-| بخش توسعه و آزمون | ۴ گوینده و ۱۲ کلیپ تمیز در هر بخش؛ تقسیم پیش از برش یا ترکیب نویز، با تخصیص گروهی بر اساس گوینده و ضبط اصلی |
-| گفتار نویزی | نسخهٔ هر کلیپ تمیز با سه نوع نویز غیرگفتاری (فن/تهویه، باران، ترافیک بدون گفتار قابل شنیدن) در SNRهای ۰، ۵ و ۱۰ دسی‌بل؛ حداقل ۱۰۸ فایل نویزی در هر بخش |
-| نویز بدون گفتار | حداقل یک کلیپ اصلی مستقل از هر نوع برای هر بخش؛ ۳ فایل ۱۰ تا ۲۰ ثانیه در توسعه و ۳ فایل در آزمون؛ ضبط اصلی نویز بین بخش‌ها مشترک نباشد |
+| Clean speech | 8 distinct speakers; 3 independent clips of 10 to 20 seconds per speaker, each with at least two speech segments and silence at the start and end |
+| Development and test splits | 4 speakers and 12 clean clips in each split; split before cutting clips or mixing in noise, grouping by speaker and original recording |
+| Noisy speech | Versions of each clean clip mixed with three types of non-speech noise (fan/ventilation, rain, and traffic with no audible speech) at SNRs of 0, 5, and 10 dB; at least 108 noisy files per split |
+| Noise without speech | At least one independent source clip of each type per split; 3 files of 10 to 20 seconds in development and 3 files in test; no original noise recording is shared across splits |
 
-- گزینهٔ عملی T03: ضبط گفتار با رضایت آگاهانه برای استفاده پژوهشی یا انتخاب منبع عمومی با مجوز و شناسهٔ گوینده. صدای ضبط‌شدهٔ داوطلبان بدون مجوز بازنشر در بستهٔ تحویل قرار نمی‌گیرد. تعدادها حداقل طرح‌اند، نه ادعای موجود بودن یا کفایت آماری.
-- صدای ورودی به تک‌کانال ۱۶ کیلوهرتز و PCM شانزده‌بیتی تبدیل می‌شود. WebRTC نمونه‌های PCM را می‌گیرد؛ Silero تبدیل مقیاس همان نمونه‌ها به `float32` را می‌گیرد. نرمال‌سازی یا کاهش نویزِ مخصوص یکی از دو روش انجام نمی‌شود.
-- برچسب تمیز به‌صورت بازه‌های `[start_sample, end_sample)` و با بازبینی انسان ثبت می‌شود. مرز بر اساس گفتار شنیداری و با کمک شکل موج مشخص می‌شود؛ نفس، سرفه و نویزِ بدون گفتار، گفتار نیستند. دست‌کم ۳ کلیپ تمیز از هر بخش بار دوم بازبینی شوند؛ ابهام‌ها ثبت و قبل از قفل داده رفع شوند. برچسب موتورهای مورد مقایسه جایگزین مرجع نمی‌شود.
-- برای ساخت گفتار نویزی، نویز هم‌طول اضافه شود و ضریب آن با توان گفتار و نویز **در نمونه‌های گفتارِ مرجع** محاسبه شود: `gain = sqrt(Pspeech / (Pnoise × 10^(SNR/10)))`. اگر پس از ترکیب خطر کلیپ‌شدن هست، ضریب مشترک روی کل سیگنال ترکیبی اعمال شود. زمان برچسب ثابت می‌ماند. بذر `2026`، شناسهٔ ضبط اصلی و نویز، نقطهٔ برش، SNR هدف/واقعی و مدت ثبت شوند.
-- کلیپ‌های نویزی مشتق‌شده مستقل آماری نیستند. آزمایش حداقلی توصیفی است؛ تعداد گویندگان و ضبط‌های مستقل و مدت هر دسته گزارش می‌شود. تعمیم نتیجه به همهٔ زبان‌ها، نویزها یا سخت‌افزارها مجاز نیست.
-- پس از ساخت داده، `manifest` و برچسب‌های آزمون قفل شوند. تنظیم موتور، اصلاح معیار و تغییر قاعدهٔ انتخاب با نگاه به نتایج آزمون انجام نمی‌شود.
+- Practical options for T03: record speech with informed consent for research use, or select a licensed public source with speaker IDs. Do not include volunteer recordings in the deliverable unless redistribution is permitted. These counts are minimums for the design, not claims about availability or statistical adequacy.
+- Convert the input audio to mono, 16 kHz, 16-bit PCM. WebRTC receives the PCM samples; Silero receives the same samples rescaled to `float32`. Do not apply normalization or noise reduction specific to either method.
+- Record human-reviewed labels for clean speech as `[start_sample, end_sample)` intervals. Mark boundaries by listening, using the waveform as an aid. Breathing, coughing, and noise without speech do not count as speech. Review at least 3 clean clips from each split a second time. Record and resolve ambiguities before freezing the dataset. Do not substitute labels from either engine for the reference labels.
+- To generate noisy speech, add noise of the same duration and calculate its gain from speech and noise power **at reference speech samples**: `gain = sqrt(Pspeech / (Pnoise × 10^(SNR/10)))`. If the mix risks clipping, apply a single gain to the entire mixed signal. Keep the label times unchanged. Record the seed `2026`, the original recording and noise IDs, the cut point, the target and actual SNR, and the duration.
+- Derived noisy clips are not statistically independent. This minimum experiment is descriptive: report the numbers of speakers and independent recordings and the duration of each category. Do not generalize the results to all languages, noise conditions, or hardware.
+- After building the dataset, freeze the `manifest` and test labels. Do not use test results to tune the engines, revise the metrics, or change the selection rule.
 
-## ۳. موتور‌ها و تنظیم
+## 3. Engines and Tuning
 
-| موتور | مسیر ورودی و گزینه‌های توسعه |
+| Engine | Input Path and Development Options |
 |---|---|
-| WebRTC VAD | فریم ۲۰ میلی‌ثانیه‌ای در ۱۶ کیلوهرتز؛ چهار نامزد با mode برابر ۰، ۱، ۲، ۳ |
-| Silero VAD | مسیر stateful روی قطعه‌های ۵۱۲ نمونه (۳۲ میلی‌ثانیه در ۱۶ کیلوهرتز)؛ چهار آستانهٔ احتمال `0.35`، `0.50`، `0.65`، `0.80` |
+| WebRTC VAD | 20 ms frames at 16 kHz; four candidates with modes 0, 1, 2, and 3 |
+| Silero VAD | Stateful processing of 512-sample chunks (32 ms at 16 kHz); four probability thresholds: `0.35`, `0.50`, `0.65`, `0.80` |
 
-- Silero با احتمال هر قطعه و آستانهٔ ثابت برچسب می‌گیرد، نه با تابع استخراج بازه از کل فایل. پس‌پردازش خارجی یا هموارسازی اضافه به هیچ‌کدام داده نمی‌شود؛ رفتار ذاتی هر موتور حفظ می‌شود. مدل/حالت بین فایل‌ها بازنشانی شود. در آخرین قطعهٔ ناقص، صفر اضافه و خروجی به مدت واقعی فایل محدود شود؛ تصمیم آن قطعه زودتر از رسیدن به پایان فایل ثبت نمی‌شود.
-- هر موتور روی توسعه با **همان قاعدهٔ بخش ۶** تنظیم می‌شود؛ تنها تنظیم منتخبِ هر موتور روی آزمون اجرا می‌شود. نسخهٔ دقیق و شناسهٔ مدل در T05 ثبت می‌شوند. اگر نسخه با این قرارداد سازگار نباشد، تغییر باید قبل از ارزیابی آزمون مستند شود.
+- Label each Silero chunk using its probability and a fixed threshold, not the whole-file interval extraction function. Do not apply external post-processing or additional smoothing to either engine; preserve each engine's built-in behavior. Reset the model or state between files. Zero-pad any final partial chunk and limit its output to the actual file duration; do not record that chunk's decision before the end of the file is reached.
+- Tune each engine on the development split using **the same rule as in Section 6**. Run only the selected configuration for each engine on the test split. Record the exact version and model ID in T05. If the version does not support this protocol, document any change before evaluating the test split.
 
-## ۴. ارزیابی خطای تشخیص و تأخیر
+## 4. Detection Error and Latency Evaluation
 
-- **محور مشترک:** شبکهٔ ۱۰ میلی‌ثانیه‌ای؛ مرجع و پیش‌بینی هر خانه را با وضعیت نقطهٔ میانی همان خانه برچسب بزن. خانهٔ انتهایی ناقص در صورت وجود، در محاسبهٔ فریمی وارد نمی‌شود. برای مقایسهٔ مرزها از زمان اصلیِ بازه‌ها استفاده کن، نه شبکهٔ ۱۰ میلی‌ثانیه‌ای.
-- **خطای فریمی:** `Accuracy = (TP+TN)/(TP+TN+FP+FN)`، `FPR = FP/(FP+TN)` و `FNR = FN/(FN+TP)`. در هر دسته تعدادها را جمع کن و بعد نسبت بگیر. اگر مخرج صفر است، `N/A` ثبت کن. برای نویز تنها FPR معیار اصلی است. نتایج را برای تمیز، هر ترکیب نوع نویز و SNR، و نویزِ تنها به تفکیک نوع گزارش کن؛ نتیجهٔ تجمیعی گفتار نویزی را هم برای قاعدهٔ انتخاب حساب کن.
-- **تطبیق مرز:** برای شروع و پایان جداگانه، در همان فایل و با پنجرهٔ ±۵۰۰ میلی‌ثانیه، تطبیق یک‌به‌یک و به ترتیب زمان انجام شود. اول تعداد تطبیق را بیشینه کن، سپس مجموع قدرمطلق اختلاف زمان مرز را کمینه کن؛ در تساوی کامل، تطبیق‌های زودتر در ترتیب زمان اولویت دارند. مرز مرجعِ بدون تطبیق، ازدست‌رفته و مرز پیش‌بینیِ بدون تطبیق، اضافه است. لبهٔ خود فایل گذار مشاهده‌شده نیست و به‌عنوان مرز شروع یا پایان ارزیابی نمی‌شود.
-- **دو زمان برای هر مرز:** `خطای مرز = زمان مرز تخمینی − زمان مرجع`؛ `تأخیر اعلام = زمان قابل‌دسترس شدن تصمیم − زمان مرجع`. برای تأخیر روی همهٔ داده‌ها، دریافت صوت با آهنگ طبیعی شبیه‌سازی می‌شود، ولی زمان واقعی پردازش و تولید خروجی هر قطعه با ساعت یکنواخت اندازه‌گیری می‌شود: `زمان پایان پردازش قطعه = max(زمان پایان دریافت قطعه، زمان پایان پردازش قطعهٔ قبل) + مدت پردازش قطعه`. زمان اعلام هر مرز، پایان پردازش قطعه‌ای است که تصمیم را در دسترس گذاشت؛ انتظار برای قطعهٔ بعدی یا عقب‌ماندگی پردازش پنهان نمی‌شود. برای کنترل این شبیه‌سازی، یک نمونهٔ ثابت از توسعه با ورود زمان‌بندی‌شدهٔ واقعی هم اجرا و اختلاف ثبت شود. عدد اصلی مقاله «تأخیر اعلام در شبیه‌سازی ورود صوت» است، نه تأخیر میکروفون یا دستگاه واقعی.
-- برای هر نوع مرز، تعداد تطبیق/ازدست‌رفته/اضافه، میانهٔ خطای علامت‌دار مرز، میانهٔ تأخیر علامت‌دار اعلام و صدک ۹۰ بخش غیرمنفی تأخیر اعلام (`max(0, delay)`، صدک nearest-rank) گزارش شود. مرزهای زود اعلام‌شده خطای علامت‌دار خود را حفظ می‌کنند؛ مرزهای ناموفق صفر یا حذفِ بی‌گزارش نمی‌شوند.
+- **Shared timeline:** Use a 10 ms grid. For both the reference and prediction, label each cell according to its midpoint. Exclude any final partial cell from frame-level metrics. Compare boundaries using the original interval times, not the 10 ms grid.
+- **Frame-level error:** `Accuracy = (TP+TN)/(TP+TN+FP+FN)`, `FPR = FP/(FP+TN)`, and `FNR = FN/(FN+TP)`. Sum the counts within each category before computing ratios. Record `N/A` if a denominator is zero. FPR is the primary metric for noise-only audio. Report results for clean speech, for each combination of noise type and SNR, and for each noise-only type. Also compute the aggregate noisy-speech result for the selection rule.
+- **Boundary matching:** Match onsets and offsets separately, within the same file, one to one and in chronological order, using a ±500 ms window. First maximize the number of matches, then minimize the sum of absolute differences in boundary times. If both criteria tie, give priority to the earlier matches in chronological order. An unmatched reference boundary is a miss; an unmatched predicted boundary is an extra boundary. A file edge is not an observed transition and is not evaluated as an onset or offset.
+- **Two timing measures per boundary:** `boundary error = estimated boundary time − reference time`; `decision latency = time the decision became available − reference time`. For latency measurements across the dataset, simulate audio arriving at its natural rate, but use a monotonic clock to measure the actual time spent processing and producing output for each chunk: `chunk processing end time = max(chunk arrival end time, previous chunk processing end time) + chunk processing duration`. A boundary's decision time is the processing end time of the chunk that made the decision available. This accounts for waiting for the next chunk or any processing backlog. To check the simulation, also run a fixed sample from the development split with actual paced audio input and record the difference. The paper's primary latency metric is decision latency with simulated audio arrival, not latency measured on a microphone or a physical device.
+- For each boundary type, report counts of matched, missed, and extra boundaries, the median signed boundary error, the median signed decision latency, and the 90th percentile of non-negative decision latency (`max(0, delay)`, using the nearest-rank method). Boundaries reported early retain their signed errors; failed detections are not assigned zero or silently omitted.
 
-## ۵. سرعت و منابع
+## 5. Speed and Resource Use
 
-- آزمون سرعت از آزمون ورود زمان‌بندی‌شدهٔ صوت جداست: همهٔ قطعه‌ها بدون انتظار مصنوعی پردازش می‌شوند. ورودی‌ها قبل از زمان‌سنجی بارگذاری شوند؛ تبدیل لازم از PCM استاندارد به نمایش داخلی موتور در مسیر اندازه‌گیری بماند.
-- SDK و مدل را محلی اجرا کن. سیستم‌عامل، CPU، RAM، نسخهٔ محیط و کتابخانه‌ها و تعداد رشتهٔ پردازشی را ثبت کن. هر دو روی همان دستگاه و CPU، با یک رشتهٔ موتور در صورت پشتیبانی، بدون بار هم‌زمان عمدی اجرا شوند؛ اگر تعداد رشته قابل محدودسازی نبود، مقدار یا محدودیت گزارش شود.
-- محیط مرجع پیشنهادی، دستگاه این جلسه است: Windows 10 Pro N 64-bit (build 19045)، Intel Core i7-7700HQ (۴ هسته، ۸ رشتهٔ منطقی)، ۱۵٫۹ GiB RAM. این مشخصات از سیستم خوانده شده‌اند؛ محیط Python عملیاتی یا اجرای بنچمارک هنوز تأیید نشده است. اگر دستگاه آزمون عوض شد، هر دو موتور روی دستگاه جدید و با شرایط یکسان اجرا شوند.
-- سه اجرای مستقل هر روش، هر بار در فرایند جدا: بارگذاری سرد جدا ثبت شود، یک ورودی گرم‌سازی ثابت خارج از زمان‌سنجی استفاده شود و سپس همان فایل‌ها به ترتیب ثابت اجرا شوند. میانهٔ زمان دیواری بر ثانیهٔ صوت (RTF)، زمان CPU بر ثانیهٔ صوت و اوج RSS فرایند را گزارش کن. RSS شامل محیط اجرا و مدل است؛ اگر ابزار سیستم‌عامل معیار جایگزین می‌دهد، نام و دامنهٔ آن را ثبت کن.
+- The speed test is separate from the paced-input test: process all chunks without artificial waits. Load inputs before timing, but include the conversion from standard PCM to the engine's internal representation in the timed path.
+- Run the SDK and model locally. Record the operating system, CPU, RAM, environment and library versions, and thread count. Run both engines on the same machine and CPU, using a single engine thread if supported and without deliberately running other workloads at the same time. If the thread count cannot be limited, report the count or the limitation.
+- The proposed reference environment is the machine used for this session: Windows 10 Pro N 64-bit (build 19045), Intel Core i7-7700HQ (4 cores, 8 logical threads), and 15.9 GiB RAM. These specifications were read from the system; neither a working Python environment nor benchmark execution has been verified. If the test machine changes, run both engines on the new machine under the same conditions.
+- Run each method three times independently, in a separate process each time. Record cold load time separately, use a fixed warm-up input outside the timed portion, and then run the same files in a fixed order. Report the median wall-clock time per second of audio (RTF), CPU time per second of audio, and peak process RSS. RSS includes the runtime and model. If the operating system tool supplies a substitute metric, record its name and what it measures.
 
-## ۶. قاعدهٔ انتخاب ثابت
+## 6. Fixed Selection Rule
 
-این آستانه‌ها **اهداف پروژه** هستند، نه استاندارد صنعت. ابتدا هر نامزد را در بخش مربوط به همان تصمیم (توسعه برای تنظیم، آزمون برای انتخاب نهایی) با این چهار شرط بررسی کن:
+These thresholds are **project targets**, not industry standards. First, evaluate each candidate against these four criteria on the split appropriate to the decision (development for tuning, test for final selection):
 
-1. FNR تجمیعی گفتار نویزی حداکثر **۱۵٪** باشد.
-2. در گفتار نویزی، دست‌کم **۸۰٪** از مرزهای مرجعِ هر نوع (آغاز و پایان جداگانه) تطبیق داشته باشند.
-3. صدک ۹۰ تأخیر اعلامِ غیرمنفی برای آغاز و پایان گفتار نویزی، هرکدام حداکثر **۳۵۰ میلی‌ثانیه** باشد.
-4. میانهٔ RTF پردازش بدون انتظار روی دستگاه هدف حداکثر **۱** باشد.
+1. Aggregate FNR for noisy speech must be at most **15%**.
+2. For noisy speech, at least **80%** of reference boundaries of each type must be matched (onsets and offsets separately).
+3. The 90th percentile of non-negative decision latency for noisy speech must be at most **350 ms** for both onsets and offsets.
+4. The median RTF for processing without waits on the target machine must be at most **1**.
 
-- بین نامزدهای واجد شرایط، اول **FPR تجمیعی نویزِ تنها** کمتر را انتخاب کن؛ در تساوی به‌ترتیب FNR نویزی کمتر، بدترین صدک تأخیر بین آغاز/پایانِ کمتر، RTF کمتر، RSS کمتر و در نهایت شناسهٔ نامزد به ترتیب واژگانی. مقایسه با اعداد خام و قبل از گرد کردن انجام می‌شود.
-- اگر هیچ نامزدی همهٔ شروط را پاس نکرد، نتیجه را «هیچ روش واجد همهٔ اهداف نیست» گزارش کن. برای انتخاب نسخهٔ تحویلی، نامزدی را انتخاب کن که تعداد شروط نقض‌شدهٔ کمتری دارد و در تساوی از همان ترتیب بالا استفاده کن. نبود مقدار قابل محاسبه برای شرط پذیرش یعنی آن شرط احراز نشده؛ اگر معیار رتبه‌بندی ناموجود باشد، پایین‌تر از مقدار موجود رتبه می‌گیرد.
-- قاعده، آستانه‌ها و پیکربندی‌ها قبل از اولین اجرای بخش آزمون ثابت می‌شوند. اگر در پایلوتِ توسعه اصلاحی لازم شد، تغییر و دلیل آن نسخه‌بندی شود و بخش آزمون همچنان دیده‌نشده بماند.
+- Among candidates that meet all criteria, prefer the lower **aggregate noise-only FPR**. Break ties, in order, by lower noisy-speech FNR, a lower maximum of the onset and offset latency percentiles, lower RTF, lower RSS, and finally candidate ID in lexicographic order. Compare raw values before rounding.
+- If no candidate meets all the criteria, report that no method meets all the project targets. For the deliverable, select the candidate that fails the fewest criteria and break ties using the same order above. A criterion does not pass if its value cannot be computed. A missing ranking metric ranks below a computed value.
+- Freeze the rule, thresholds, and configurations before the first test run. If the development pilot requires a change, record the change and its rationale under version control and keep the test split unseen.
 
-## ۷. خروجی قابل بازتولید
+## 7. Reproducible Outputs
 
-خروجی خام هر فایل شامل شناسهٔ داده و تنظیم، برچسب‌ها و بازهٔ پیش‌بینی، رویدادهای اعلام و زمان‌های ثبت‌شده، شمارش خطا و دستهٔ نویز است. همراه جدول‌ها باید فهرست داده و نحوهٔ دسترسی قانونی، نسخهٔ پیکربندی‌ها، نسخه و شناسهٔ فایل مدل، محیط و فرمان تولید دوبارهٔ جدول‌ها ثبت شود. این بند قالب تحویل مراحل بعد است؛ اجرای آزمایش جزو T02 نیست.
+For each file, the raw output includes the data and configuration IDs, labels and predicted intervals, decision events and logged times, error counts, and noise category. Alongside the tables, record the data inventory and how to access the data legally, configuration versions, model file version and ID, the environment, and the command to regenerate the tables. This specifies the delivery format for later stages; running the experiment is not part of T02.

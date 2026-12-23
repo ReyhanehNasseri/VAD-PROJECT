@@ -1,13 +1,13 @@
-# T09 — بازتولید و تحویل نهایی
+# T09 — Reproduce Results and Prepare the Final Submission
 
-**پیش‌نیاز:** T07 و T08.
+**Prerequisites:** T07 and T08.
 
-## کار
+## Work
 
-- از روی README، در محیط تمیز نصب یا آماده‌سازی را انجام بده، تست‌ها و نمونهٔ آفلاین را اجرا کن و جدول‌های اصلی مقاله را با دستور مستند، دادهٔ ارزیابی و تنظیمات ثابت دوباره تولید کن. برای مقادیر وابسته به سخت‌افزار، محیط اجرا و اختلاف مشاهده‌شده را ثبت کن.
-- سورس، تنظیمات، مجوزها، نمونه‌های قابل انتشار، خروجی خام یا دستور دسترسی/بازتولید، نسخهٔ قابل ویرایش و PDF مقاله را جمع کن. در صورت الزام، اسلاید و سناریوی دمو را هم آماده کن.
-- موارد اجراشده و محدودیت‌های باقی‌مانده را صریح ثبت کن.
+- Follow the README to install or set up the project in a clean environment, run the tests and the offline example, and regenerate the paper's main tables using the documented command, evaluation data, and fixed settings. For hardware-dependent measurements, record the execution environment and any differences observed.
+- Gather the source code, settings, licenses, shareable samples, raw output or instructions for accessing or reproducing it, and the editable copy and PDF of the paper. Prepare slides and a demo script if required.
+- Explicitly record what was run and what limitations remain.
 
-**خروجی پیشنهادی:** بستهٔ تحویل و `docs/verification.md` با دستورها، محیط و نتیجهٔ واقعی بررسی‌ها.
+**Suggested deliverables:** The submission package and `docs/verification.md` with the commands, environment, and actual check results.
 
-**شرط پذیرش:** فردی غیر از نویسنده بتواند با README روی نمونه خروجی بگیرد و منشأ نتایج مقاله را پیدا کند. چک‌لیست الزامات T01 بدون مورد ضروریِ بی‌پاسخ باشد.
+**Acceptance criteria:** Someone other than the author can use the README to produce output from the sample and trace the paper's results to their source. No required item in the T01 requirements checklist remains unanswered.
