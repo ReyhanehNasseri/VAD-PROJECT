@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" role="img" aria-label="Held-out VAD results">
+<rect width="800" height="425" fill="#ffffff"/>
+<g font-family="sans-serif" fill="#183047" font-size="14">
+<text x="24" y="30" font-weight="bold" font-size="21">Held-out VAD results</text>
+<rect x="24" y="50" width="14" height="14" fill="#235d88"/>
+<text x="46" y="62">silero-threshold-035</text>
+<rect x="284" y="50" width="14" height="14" fill="#a34829"/>
+<text x="306" y="62">webrtc-mode-3</text>
+<text x="24" y="105" font-weight="bold">Noise-only false positive rate</text>
+<rect x="24" y="122" width="0.0" height="24" fill="#235d88"/>
+<text x="32.0" y="139">0.00 %</text>
+<rect x="24" y="161" width="225.0" height="24" fill="#a34829"/>
+<text x="257.0" y="178">99.57 %</text>
+<text x="414" y="105" font-weight="bold">Noisy-speech false negative rate</text>
+<rect x="414" y="122" width="225.0" height="24" fill="#235d88"/>
+<text x="647.0" y="139">9.75 %</text>
+<rect x="414" y="161" width="138.1" height="24" fill="#a34829"/>
+<text x="560.1" y="178">5.98 %</text>
+<text x="24" y="255" font-weight="bold">Onset decision latency p90</text>
+<rect x="24" y="272" width="225.0" height="24" fill="#235d88"/>
+<text x="257.0" y="289">146.16 ms</text>
+<rect x="24" y="311" width="200.1" height="24" fill="#a34829"/>
+<text x="232.1" y="328">130.00 ms</text>
+<text x="414" y="255" font-weight="bold">Offset decision latency p90</text>
+<rect x="414" y="272" width="143.3" height="24" fill="#235d88"/>
+<text x="565.3" y="289">140.17 ms</text>
+<rect x="414" y="311" width="225.0" height="24" fill="#a34829"/>
+<text x="647.0" y="328">220.00 ms</text>
+</g></svg>

@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "manifest_sha256": "7fded0dd135c7eb8bb6c0a6db275e89faf71fbf2c7d8f03bcc33709e7dfc8b81",
+  "freeze_sha256": "42a8d25bc15c174e275a0d589577b746e3b6b0fda2e34c89d69aa9c72e4a1ea9",
+  "measurement_lock_sha256": "41c32676d9a0c1cd44cd64c124a4c63f9d356da82506eaf0b48854f1f4100ca3",
+  "ranking": [
+    {
+      "id": "silero-threshold-035",
+      "passes_all": true,
+      "failed_criteria": [],
+      "metrics": {
+        "noise_only_fpr": 0.0,
+        "noisy_fnr": 0.09749314440637939,
+        "onset_match_rate": 1.0,
+        "offset_match_rate": 0.975,
+        "onset_p90_ms": 146.1606,
+        "offset_p90_ms": 140.1651,
+        "rtf": 0.004976999092792075,
+        "peak_rss_bytes": 112984064
+      },
+      "criteria": {
+        "noisy_fnr": true,
+        "boundary_match_rates": true,
+        "boundary_p90_latency": true,
+        "rtf": true
+      }
+    },
+    {
+      "id": "webrtc-mode-3",
+      "passes_all": false,
+      "failed_criteria": [
+        "boundary_match_rates"
+      ],
+      "metrics": {
+        "noise_only_fpr": 0.9956666666666667,
+        "noisy_fnr": 0.059839816044808,
+        "onset_match_rate": 0.4666666666666667,
+        "offset_match_rate": 0.475,
+        "onset_p90_ms": 130.0032,
+        "offset_p90_ms": 220.0039,
+        "rtf": 0.00017912378319874175,
+        "peak_rss_bytes": 82423808
+      },
+      "criteria": {
+        "noisy_fnr": true,
+        "boundary_match_rates": false,
+        "boundary_p90_latency": true,
+        "rtf": true
+      }
+    }
+  ],
+  "evidence": {
+    "raw/test/webrtc-mode-3/benchmark.json": "70fabf8a3c17b92aea208c1ed6740c09b7cf7c20743a3e00051836ebf4810a36",
+    "raw/test/webrtc-mode-3/conditions/clean.json": "e9b434b2bfe91880c11733c585462dbef52f70705c2e6d8e56b11b3fabe0af23",
+    "raw/test/webrtc-mode-3/conditions/noise_only-fan.json": "41ea56d1bbe1ec77eff9393e970630b56448c348af4b7dc3d6e2518dfed48303",
+    "raw/test/webrtc-mode-3/conditions/noise_only-rain.json": "d054b90d53ac204c94215ec94dc6a722e464a06517c968756ee818b358219368",
+    "raw/test/webrtc-mode-3/conditions/noise_only-traffic.json": "90a05cef9e04f326e36b8477e54f27bdcf021b8cfcd3add628745ee06ad9647d",
+    "raw/test/webrtc-mode-3/conditions/noise_only.json": "662755a955a6b7beb50f457fd59418941b79affd0744b5fc58256f7fc68c4839",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-fan-0.json": "107061f530daa637e7973c58201cd4802de926a58c676dcd68dca84b1c6dba23",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-fan-10.json": "e702c95692f8267f2c87bbdd048b66c81936e733ef394e6169f9d1bcdd08a0c1",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-fan-5.json": "17aac970c0f9b41d33b09ef2bdbf1c3e685455ac242238bdcae987672b8316ac",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-rain-0.json": "26d16ccc2cf852dce4fcfe93bbdb0b07b5678b2f4b8827e660be4bfb6a76e511",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-rain-10.json": "a7ac4bce381edd2fc017939246787b8d05b6521784d718c5c1d148813cc8eaeb",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-rain-5.json": "2a58c2e9e14aab4522cea13acd76589bb09c55d1b96ba8d40f8ce3e4d02b14ce",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-traffic-0.json": "ec6786fea939036253437fc7b494a50ac3d939419cc7acfe1c66b9343b29a8ba",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-traffic-10.json": "209b8bde6954d7514df087a8918420c21d6216e77072fb4c0fab72568e300776",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech-traffic-5.json": "5cf235565952eff2bd41ec13489c555b527837801fcff7fe53774abbda64e868",
+    "raw/test/webrtc-mode-3/conditions/noisy_speech.json": "d55bb4f74eaf051aa36f030565353be46cfde3ded426d635b00c50ff17be9606",
+    "raw/test/webrtc-mode-3/evaluation.json": "9d4316acad0b419051fbc3501d4e25453f13448fc7e8df985c13852f33e72123",
+    "raw/test/webrtc-mode-3/trace.json": "b26ea2ec30ad47782c0da13dd00127d4d6f83912bfc5303d77af801ba9041bc1",
+    "raw/test/silero-threshold-035/benchmark.json": "f52ee3a1b1c419bb269891741958447a188a3660ef15afde75ba939fb1fc3546",
+    "raw/test/silero-threshold-035/conditions/clean.json": "8e8056cd36c52372a70819bd6589f887a36ca11fffb5677662b2544a27c98e7f",
+    "raw/test/silero-threshold-035/conditions/noise_only-fan.json": "40de1dede3d44b808b869b895b90a3d453a39a284135b85209cdf669fb45dfa5",
+    "raw/test/silero-threshold-035/conditions/noise_only-rain.json": "9afee8c6e01358449acb693398326c3f998ed525dfcc483d4ab053738933694f",
+    "raw/test/silero-threshold-035/conditions/noise_only-traffic.json": "87282be42ace5665f9fd32d089837e60f8d4373fdc41c256a2d47ec700d7177e",
+    "raw/test/silero-threshold-035/conditions/noise_only.json": "c444662319f55f201cfbb12f79352914fe1f2b770814797c0cffd5276633805b",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-fan-0.json": "49c0556b0a63172e257cd1480eebf367eb36d5211823c8100c2259a6923e2f70",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-fan-10.json": "b467f49bcf051d975836669a89afa775e2b4953f85c5e23bd12338af15bc69fa",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-fan-5.json": "a750fa6f152e154168f04b2ee80613cb989da29aa8757b691e0e16454a34731e",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-rain-0.json": "8781b734d9f0ddbfcb9d9cae3b42f0a8df4ca2bbe57690356ab15439657c3e26",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-rain-10.json": "e83de82076db6f92cc619b39023451318f080ec7cf0f9619afd5f5ae8464609e",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-rain-5.json": "dd035a5bda05af67e4810bc18df647ee0228991d0cc26a28bb174fe9171e902f",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-traffic-0.json": "9a43612317057802cfd0c818f9c0bb41d170e9114294ca9ae810a0d80206d447",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-traffic-10.json": "e392848c52a4300201c336c5b619afd67b82c6b86b6de83f0686d08bd9bbdc70",
+    "raw/test/silero-threshold-035/conditions/noisy_speech-traffic-5.json": "154c3de351c920532b084fc0d9b44220841eb54143a7a33ae14ec7ba1739b178",
+    "raw/test/silero-threshold-035/conditions/noisy_speech.json": "f4e741e4bdf882286e657ea4327b98e792c9b83fb39476b372bbaede6431bbc5",
+    "raw/test/silero-threshold-035/evaluation.json": "750edfe588a7353ab9da3bfd7913a4afe6bf8659c919f4ae2faaef279e298131",
+    "raw/test/silero-threshold-035/trace.json": "d4e69b1325a2d8ebf9257ce42eb3ffdc7cb3712213596cfce31c690ad1aa4f60"
+  }
+}

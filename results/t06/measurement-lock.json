@@ -1,0 +1,64 @@
+{
+  "freeze_sha256": "42a8d25bc15c174e275a0d589577b746e3b6b0fda2e34c89d69aa9c72e4a1ea9",
+  "measurement_files": {
+    "vad_eval/__main__.py": "fb90fd90db736bbcf96afb2469cd02a0147a3ce5b1ea43e54de8755770bb68b9",
+    "vad_eval/runner.py": "772294393bbe72c8bf10032978ed89c30d5caa40034e4ca8ccd7622b151158d5",
+    "vad_eval/evaluate.py": "ed6a42a0922ff3d69017219070a6dfefd1faf3466edb8bbac9490c92c84fb951",
+    "vad_eval/metrics.py": "d7331a9e5f5c7c56cc21ac960354e742d56872dabdd526fe0067e538fcc2a764",
+    "vad_engines/webrtc_engine.py": "1b4c1907e5cdbb7e9627d173137bb4100f6f185da8cdec9e1e68f0bba7377ac4",
+    "vad_engines/silero_engine.py": "6e99606981dab8b0c8045ede2220b1cb32c7b287816793956e06a230c5f8e7a6",
+    "vad_engines/model_asset.py": "8560c2bb6750b1dacfa1af671538dcaeb08a1753f10c11ccff022eb8e97f6669",
+    "requirements-engines.txt": "d976d73c74285cdd8e70fd979047de33b16254c62271c2a9148540306b710670"
+  },
+  "winner_environments": {
+    "webrtc": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "cpu": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+      "logical_cpus": 8,
+      "physical_memory_bytes": 17179869184,
+      "python": "3.12.10",
+      "engine_runtime": {
+        "package": "webrtcvad-wheels",
+        "version": "2.0.14",
+        "runtime": "webrtcvad.Vad via _webrtcvad",
+        "native_source": "Bundled cbits/webrtc/common_audio/vad/vad_core.c",
+        "threads": 1,
+        "mode": 3,
+        "sample_rate_hz": 16000,
+        "chunk_samples": 320,
+        "chunk_ms": 20,
+        "hangover": {
+          "source": "native WebRTC VAD",
+          "unit": "20 ms frames",
+          "after_at_most_six_speech_frames": 3,
+          "after_more_than_six_speech_frames": 5,
+          "adapter_smoothing": false
+        }
+      }
+    },
+    "silero": {
+      "os": "Windows-10-10.0.19045-SP0",
+      "cpu": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+      "logical_cpus": 8,
+      "physical_memory_bytes": 17179869184,
+      "python": "3.12.10",
+      "engine_runtime": {
+        "threads": 1,
+        "runtime": "onnxruntime",
+        "runtime_version": "1.23.2",
+        "numpy_version": "2.2.6",
+        "provider": "CPUExecutionProvider",
+        "model": "silero_vad_16k_op15.onnx",
+        "model_version": "v6.3",
+        "model_revision": "63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01",
+        "model_sha256": "59892301a48e373121ff29ef512598b4e5ff7ebba1a461e05d490fb3c21b354b",
+        "sample_rate_hz": 16000,
+        "chunk_samples": 512,
+        "chunk_ms": 32,
+        "threshold": 0.35,
+        "trailing_silence": "no external smoothing or hangover; use the current frame score"
+      }
+    }
+  },
+  "code_baseline": "development-start timestamp guard plus pre-test fingerprints"
+}

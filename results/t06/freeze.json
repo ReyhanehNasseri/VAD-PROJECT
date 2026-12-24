@@ -1,0 +1,252 @@
+{
+  "schema": 1,
+  "manifest_sha256": "7fded0dd135c7eb8bb6c0a6db275e89faf71fbf2c7d8f03bcc33709e7dfc8b81",
+  "protocol_sha256": "57259fe0bc6a8c9dd47519b7f620e53507ff3987b403d6da2910b09931547bbc",
+  "selection_code_sha256": "dfc5ac2b9298a4d1ec88ee7b5b8146e40bdf09b664d49180d5222599e3faba28",
+  "warmup_clip": "clean-libri-2412-153947-0014",
+  "host": {
+    "os": "Windows-10-10.0.19045-SP0",
+    "cpu": "Intel(R) Core(TM) i7-7700HQ CPU @ 2.80GHz",
+    "logical_cpus": 8,
+    "physical_memory_bytes": 17179869184,
+    "python": "3.12.10"
+  },
+  "development_rankings": {
+    "webrtc": [
+      {
+        "id": "webrtc-mode-3",
+        "passes_all": false,
+        "failed_criteria": [
+          "boundary_match_rates"
+        ],
+        "metrics": {
+          "noise_only_fpr": 0.649848637739657,
+          "noisy_fnr": 0.07265215413413278,
+          "onset_match_rate": 0.5345345345345346,
+          "offset_match_rate": 0.5765765765765766,
+          "onset_p90_ms": 110.0039,
+          "offset_p90_ms": 210.0037,
+          "rtf": 0.00019687761984445311,
+          "peak_rss_bytes": 84152320
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": false,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "webrtc-mode-2",
+        "passes_all": false,
+        "failed_criteria": [
+          "boundary_match_rates"
+        ],
+        "metrics": {
+          "noise_only_fpr": 0.6559031281533805,
+          "noisy_fnr": 0.06265894057020978,
+          "onset_match_rate": 0.4894894894894895,
+          "offset_match_rate": 0.5315315315315315,
+          "onset_p90_ms": 110.0031,
+          "offset_p90_ms": 210.003,
+          "rtf": 0.00020018982883589882,
+          "peak_rss_bytes": 84213760
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": false,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "webrtc-mode-1",
+        "passes_all": false,
+        "failed_criteria": [
+          "boundary_match_rates"
+        ],
+        "metrics": {
+          "noise_only_fpr": 0.6791120080726539,
+          "noisy_fnr": 0.029547098612136533,
+          "onset_match_rate": 0.37237237237237236,
+          "offset_match_rate": 0.3963963963963964,
+          "onset_p90_ms": 110.0038,
+          "offset_p90_ms": 230.0037,
+          "rtf": 0.00018846732610930704,
+          "peak_rss_bytes": 84221952
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": false,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "webrtc-mode-0",
+        "passes_all": false,
+        "failed_criteria": [
+          "boundary_match_rates"
+        ],
+        "metrics": {
+          "noise_only_fpr": 0.7406659939455096,
+          "noisy_fnr": 0.01776405575318254,
+          "onset_match_rate": 0.2822822822822823,
+          "offset_match_rate": 0.32432432432432434,
+          "onset_p90_ms": 110.0037,
+          "offset_p90_ms": 290.003,
+          "rtf": 0.0001961437564118164,
+          "peak_rss_bytes": 84246528
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": false,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      }
+    ],
+    "silero": [
+      {
+        "id": "silero-threshold-035",
+        "passes_all": true,
+        "failed_criteria": [],
+        "metrics": {
+          "noise_only_fpr": 0.0,
+          "noisy_fnr": 0.07543384716349345,
+          "onset_match_rate": 1.0,
+          "offset_match_rate": 0.996996996996997,
+          "onset_p90_ms": 144.1668,
+          "offset_p90_ms": 94.1482,
+          "rtf": 0.00535559690870913,
+          "peak_rss_bytes": 114864128
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": true,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "silero-threshold-050",
+        "passes_all": true,
+        "failed_criteria": [],
+        "metrics": {
+          "noise_only_fpr": 0.0,
+          "noisy_fnr": 0.09875383135333468,
+          "onset_match_rate": 1.0,
+          "offset_match_rate": 0.990990990990991,
+          "onset_p90_ms": 152.1495,
+          "offset_p90_ms": 72.1626,
+          "rtf": 0.005037235029420399,
+          "peak_rss_bytes": 114782208
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": true,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "silero-threshold-065",
+        "passes_all": true,
+        "failed_criteria": [],
+        "metrics": {
+          "noise_only_fpr": 0.0,
+          "noisy_fnr": 0.12451991557971825,
+          "onset_match_rate": 1.0,
+          "offset_match_rate": 0.987987987987988,
+          "onset_p90_ms": 156.1504,
+          "offset_p90_ms": 60.1482,
+          "rtf": 0.0051209609882485845,
+          "peak_rss_bytes": 114929664
+        },
+        "criteria": {
+          "noisy_fnr": true,
+          "boundary_match_rates": true,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      },
+      {
+        "id": "silero-threshold-080",
+        "passes_all": false,
+        "failed_criteria": [
+          "noisy_fnr"
+        ],
+        "metrics": {
+          "noise_only_fpr": 0.0,
+          "noisy_fnr": 0.16235243230343574,
+          "onset_match_rate": 1.0,
+          "offset_match_rate": 0.9819819819819819,
+          "onset_p90_ms": 174.1475,
+          "offset_p90_ms": 40.1556,
+          "rtf": 0.005346003882532733,
+          "peak_rss_bytes": 114761728
+        },
+        "criteria": {
+          "noisy_fnr": false,
+          "boundary_match_rates": true,
+          "boundary_p90_latency": true,
+          "rtf": true
+        }
+      }
+    ]
+  },
+  "selected": {
+    "webrtc": "webrtc-mode-3",
+    "silero": "silero-threshold-035"
+  },
+  "evidence": {
+    "silero-threshold-035": {
+      "config_sha256": "e0e1c6b6207cb9bd088bb331317fa41833a147cb8ab2c05dbc09d0ae57c08a89",
+      "trace_sha256": "b22d49b02cada17967bb16bca85320dbbfe17c2ade556f43b78136d4cad9689c",
+      "evaluation_sha256": "be02ef9299350f6e39da452753bdb65b90eb505f997c01d494bf92c52572dc29",
+      "benchmark_sha256": "99da27062eb072e2c81a2496e6968ad29284e373943eddf1e228337601c657da"
+    },
+    "silero-threshold-050": {
+      "config_sha256": "c055189caae4a50247cda0b40bfea38e3f72b60328fb7b1115ffd285e3c0102a",
+      "trace_sha256": "718499b1e6bbb428170182987317c1bcfca05c5d5037309d1a432442843ec5f5",
+      "evaluation_sha256": "8340e8019868afd3329299b081dc4fc5b1104d28d33c410ce2164f5cc783387e",
+      "benchmark_sha256": "b78440c40a40b3565180df9268d920e36511e62e78ae4cec71c8a0fea7a31c93"
+    },
+    "silero-threshold-065": {
+      "config_sha256": "eda6afff1239ac1bffaf1fb0d6873606a78e8a0cfc510987dceb3e98f9c43f32",
+      "trace_sha256": "957a52cd5b42a45c0bc9b65e8f3ea0323e958b5c21f10d53cbe07b7192589701",
+      "evaluation_sha256": "627de4e0a499e0011930681d2bb3a01fe3f594450582be7cc4ce5ecd3dfbe81b",
+      "benchmark_sha256": "6285ae31b13f499e18ec2df866ec142b5606fcc7e7be36d18c4a2e7eeb9ac76b"
+    },
+    "silero-threshold-080": {
+      "config_sha256": "defb5a9133034b84dd968dafcd161252ed4fc918c7e49db6c6989a8c966a4cb9",
+      "trace_sha256": "7be5ac3f5dd4eb6f8067222a4453ffbb3d83d16cc0303981402c7f771bcfbe95",
+      "evaluation_sha256": "3e0a24f5b4eb9f44c7d342154714072c012e7710534c5927aa0d67a1dd24b17e",
+      "benchmark_sha256": "64034c711133051a4db5078fa7e921fa77c32c593d98c7ffb3bd009256f591a1"
+    },
+    "webrtc-mode-0": {
+      "config_sha256": "d91d268af3d9b234c8f853c80d72dfdf2396fb2ea81d6b99b85eae8474a38254",
+      "trace_sha256": "bd10d80496a0fac1c0a9359bf8ba7b61675e3b75e12a30e18dd13aed9dcade97",
+      "evaluation_sha256": "ebfb8c46c39d05f0c391124196344372a1f9bf47d82d90796fb71c4e514752f9",
+      "benchmark_sha256": "e2ca28517c98df392933703567c18f119913bedd6b7ad9d270c4b33ee9245f54"
+    },
+    "webrtc-mode-1": {
+      "config_sha256": "540394cffcd286a968b3d6df5ec6efd6067c387aa457d361c891d027b635263d",
+      "trace_sha256": "eef0646429bd68537b5518fa10e81a83739b9de7c61b8a44e12948a85310858a",
+      "evaluation_sha256": "ce5cafc6a005a9004dfad0b7fcb2371e611d28b19f40bf62212b1d0fd79e2792",
+      "benchmark_sha256": "6e1aa36c271f781d8b9cb87b45bafd39f7a6d67c3cb098217c355e180435ce0f"
+    },
+    "webrtc-mode-2": {
+      "config_sha256": "777c864d00ff8d1c091815ec546200001be84aef6187c9dfbdc83a9fd4b11455",
+      "trace_sha256": "313f29013b8ee395cd6416acdfeabb10e6c445598bbfe9ccaf23c47c844bbd63",
+      "evaluation_sha256": "53434025ec9283595936f7c0e9f79283a2e0409b0d608e73152d62b53a744a3f",
+      "benchmark_sha256": "b4d2845cf3226f61e2c7aad6961c7d8e0def6bff76cc951c26d3e397e7212e4b"
+    },
+    "webrtc-mode-3": {
+      "config_sha256": "6740060671dbd9aa8dc9549469377d872e29c61d27ce3c31e9380276f152a2f3",
+      "trace_sha256": "db8256a91e03079639c19c09e5eb7264ab7b445b71595f6e1669b1c31dddfbc3",
+      "evaluation_sha256": "9877185752783fc98be7c548b8b9bad96382f2e204043ec38fdf08074cd113eb",
+      "benchmark_sha256": "cd754670999f3f0c110518526a9b6dddd593a783f5ced321730a200db00a5432"
+    }
+  }
+}

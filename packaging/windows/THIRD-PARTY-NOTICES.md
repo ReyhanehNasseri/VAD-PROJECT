@@ -1,0 +1,7 @@
+# Third-Party Notices
+
+- **Python 3.12.10 (Windows x64):** official [Python Software Foundation NuGet package](https://www.nuget.org/packages/python/3.12.10), with its unmodified license in `licenses/Python-LICENSE.txt`. Only the runtime and required library files are included.
+- **Silero VAD v6.3:** `silero_vad_16k_op15.onnx` from [upstream commit `63d4a2a7…`](https://github.com/snakers4/silero-vad/tree/63d4a2a7bfce8cd9bb39ed8fa0afcb5236d73e01), MIT license in `licenses/Silero-LICENSE.txt`.
+- **Python dependencies:** pinned versions are recorded in `requirements-offline.txt`. License notices from the installed distributions are retained in their `vendor/*.dist-info/` directories and other locations provided by the original packages.
+- **System prerequisite:** ONNX Runtime uses the separately installed [Microsoft Visual C++ v14 x64 Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist). The redistributable installer and its `MSVCP140` components are not separately bundled.
+- **Sample audio:** LibriSpeech `dev-clean/2412/153947/2412-153947-0014`, read by calystra, from the preface to *Erewhon* by Samuel Butler. Distributed in [OpenSLR LibriSpeech SLR12](https://www.openslr.org/12/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source FLAC was decoded to mono 16 kHz 16-bit PCM WAV and renamed `sample.wav`; no new audio was added.

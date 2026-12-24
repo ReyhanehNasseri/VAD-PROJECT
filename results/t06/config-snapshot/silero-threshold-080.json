@@ -1,0 +1,9 @@
+{
+  "id": "silero-threshold-080",
+  "engine": "silero",
+  "version": "v6.3",
+  "factory": "vad_engines.silero_engine:create",
+  "settings": {
+    "threshold": 0.8
+  }
+}

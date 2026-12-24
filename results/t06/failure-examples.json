@@ -1,0 +1,70 @@
+[
+  {
+    "candidate": "webrtc-mode-3",
+    "noise_only_false_alarm": {
+      "id": "noise-fan-ac",
+      "condition": "noise_only",
+      "noise_type": "fan",
+      "snr_target_db": null,
+      "interval_samples": [
+        0,
+        320000
+      ],
+      "samples": 320000
+    },
+    "missed_speech": {
+      "id": "mixed-libri-8555-292519-0003-fan-10",
+      "condition": "noisy_speech",
+      "noise_type": "fan",
+      "snr_target_db": 10,
+      "interval_samples": [
+        120800,
+        226240
+      ],
+      "missed_samples": 32160,
+      "reference_samples": 105440,
+      "fully_missed": false
+    },
+    "largest_matched_boundary_error": {
+      "id": "mixed-libri-4992-41797-0009-traffic-5",
+      "condition": "noisy_speech",
+      "noise_type": "traffic",
+      "snr_target_db": 5,
+      "kind": "offset",
+      "reference_sample": 121600,
+      "estimated_sample": 129600,
+      "decision_ns": 8120003900,
+      "boundary_error_ns": 500000000,
+      "decision_latency_ns": 520003900
+    }
+  },
+  {
+    "candidate": "silero-threshold-035",
+    "noise_only_false_alarm": null,
+    "missed_speech": {
+      "id": "mixed-libri-8555-284447-0015-rain-0",
+      "condition": "noisy_speech",
+      "noise_type": "rain",
+      "snr_target_db": 0,
+      "interval_samples": [
+        40000,
+        101920
+      ],
+      "missed_samples": 59872,
+      "reference_samples": 61920,
+      "fully_missed": false
+    },
+    "largest_matched_boundary_error": {
+      "id": "mixed-libri-8555-292519-0003-rain-0",
+      "condition": "noisy_speech",
+      "noise_type": "rain",
+      "snr_target_db": 0,
+      "kind": "offset",
+      "reference_sample": 74880,
+      "estimated_sample": 68096,
+      "decision_ns": 4288148400,
+      "boundary_error_ns": -424000000,
+      "decision_latency_ns": -391851600
+    }
+  }
+]

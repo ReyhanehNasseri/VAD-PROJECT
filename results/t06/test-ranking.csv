@@ -1,0 +1,3 @@
+family,rank,id,passes_all,failed_criteria,noise_only_fpr,noisy_fnr,onset_match_rate,offset_match_rate,onset_p90_ms,offset_p90_ms,rtf,peak_rss_bytes,evaluation_source,benchmark_source
+combined,1,silero-threshold-035,True,,0.0,0.09749314440637939,1.0,0.975,146.1606,140.1651,0.004976999092792075,112984064,raw/test/silero-threshold-035/evaluation.json,raw/test/silero-threshold-035/benchmark.json
+combined,2,webrtc-mode-3,False,boundary_match_rates,0.9956666666666667,0.059839816044808,0.4666666666666667,0.475,130.0032,220.0039,0.00017912378319874175,82423808,raw/test/webrtc-mode-3/evaluation.json,raw/test/webrtc-mode-3/benchmark.json

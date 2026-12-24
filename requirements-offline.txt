@@ -1,0 +1,11 @@
+# Silero v6.3 CPU runtime only; no WebRTC, torch, or network client required.
+onnxruntime==1.23.2
+numpy==2.2.6
+coloredlogs==15.0.1
+flatbuffers==26.12.11
+humanfriendly==10.1
+mpmath==1.3.0
+packaging==26.4
+protobuf==7.37.1
+pyreadline3==3.6.1; sys_platform == "win32"
+sympy==1.14.0

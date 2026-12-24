@@ -204,8 +204,30 @@ def environment(engine):
     }
 
 
-def benchmark_worker(manifest_path, manifest, digest, config, split):
+def benchmark_group(condition=None, noise_type=None, snr=None):
+    if noise_type is not None and condition not in ("noisy_speech", "noise_only"):
+        raise ValueError("--noise-type requires --condition noisy_speech or noise_only")
+    if snr is not None and condition != "noisy_speech":
+        raise ValueError("--snr requires --condition noisy_speech")
+    return {"condition": condition, "noise_type": noise_type, "snr_target_db": snr}
+
+
+def benchmark_rows(manifest, split, group):
     rows = manifest_rows(manifest, split)
+    filters = [(key, value) for key, value in group.items() if value is not None]
+    selected = {
+        clip_id: row for clip_id, row in rows.items()
+        if all(row[key] == value for key, value in filters)
+    }
+    if not selected:
+        raise ValueError(f"No benchmark clips match group {group} in split {split}")
+    return selected
+
+
+def benchmark_worker(manifest_path, manifest, digest, config, split, *,
+                     condition=None, noise_type=None, snr=None):
+    group = benchmark_group(condition, noise_type, snr)
+    rows = benchmark_rows(manifest, split, group)
     warmup_clip, warmup_row = fixed_development_clip(manifest)
     audio = load_audio(manifest_path, rows)
     warmup = audio.get(warmup_clip)
@@ -227,7 +249,7 @@ def benchmark_worker(manifest_path, manifest, digest, config, split):
     duration = sum(len(pcm) for pcm in audio.values()) / (2 * SAMPLE_RATE)
     return {
         "schema": 1, "manifest_sha256": digest, "configuration": config, "split": split,
-        "environment": setup, "warmup_clip": warmup_clip,
+        "group": group, "environment": setup, "warmup_clip": warmup_clip,
         "workload_ids": list(audio), "audio_seconds": duration,
         "cold_load_ns": cold_load_ns, "warmup_ns": warmup_ns,
         "wall_ns": wall_ns, "cpu_ns": cpu_ns, "rtf": wall_ns / (duration * 1_000_000_000),
