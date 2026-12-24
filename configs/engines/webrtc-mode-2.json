@@ -1,0 +1,7 @@
+{
+  "id": "webrtc-mode-2",
+  "engine": "webrtc",
+  "version": "2.0.14",
+  "factory": "vad_engines.webrtc_engine:create",
+  "settings": {"mode": 2}
+}

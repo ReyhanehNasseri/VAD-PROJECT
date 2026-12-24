@@ -17,8 +17,8 @@ Goal: Compare **WebRTC VAD** and **Silero VAD** experimentally for accuracy, noi
 | [T02](tasks/T02-research-and-protocol.md) | Review the literature and design the experiment | T01 | Complete: [references](docs/references.md) and [protocol](docs/evaluation-protocol.md) |
 | [T03](tasks/T03-dataset.md) | Build and validate the dataset | T02 | Complete: [reviewed and frozen dataset](data/README.md), 246 files |
 | [T04](tasks/T04-evaluation.md) | Build the shared evaluator and test the metrics | T02 | Complete: [evaluator and verification](docs/evaluator.md) |
-| [T05](tasks/T05-engines.md) | Prepare WebRTC and Silero for comparison | T01, T02, T04 | Ready on request |
-| [T06](tasks/T06-experiments.md) | Run the final experiment and select a detector | T03, T04, T05 | Not started |
+| [T05](tasks/T05-engines.md) | Prepare WebRTC and Silero for comparison | T01, T02, T04 | Complete: [local adapters, presets, and smoke tests](docs/engines.md) |
+| [T06](tasks/T06-experiments.md) | Run the final experiment and select a detector | T03, T04, T05 | Ready on request |
 | [T07](tasks/T07-offline.md) | Build and verify the offline application | T06 | Not started |
 | [T08](tasks/T08-paper.md) | Write and review the paper | T02, T06, T07 | Not started |
 | [T09](tasks/T09-delivery.md) | Reproduce the results and package the deliverables | T07, T08 | Not started |

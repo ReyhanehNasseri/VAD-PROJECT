@@ -1,6 +1,6 @@
 # Shared VAD Evaluator — T04
 
-The evaluator implements the [evaluation protocol](evaluation-protocol.md). It uses Python 3.10+ and the standard library. Installing a detector is not required to run the evaluator tests. WebRTC and Silero adapters belong to T05; detector results and ranking belong to T06.
+The evaluator implements the [evaluation protocol](evaluation-protocol.md). It uses Python 3.10+ and the standard library. Installing a detector is not required to run the evaluator tests. The [T05 adapter guide](engines.md) covers setup and versioned configurations; detector results and ranking belong to T06.
 
 ## Run the tools
 
